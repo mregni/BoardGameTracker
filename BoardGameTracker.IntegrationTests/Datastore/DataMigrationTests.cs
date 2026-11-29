@@ -111,6 +111,8 @@ public class DataMigrationTests : IAsyncLifetime
                 .Should().Equal("USD");
             (await context.Languages.Select(l => l.TranslationKey).ToListAsync(TestContext.Current.CancellationToken))
                 .Should().OnlyHaveUniqueItems();
+            (await context.Languages.AsNoTracking().ToListAsync(TestContext.Current.CancellationToken))
+                .Should().ContainSingle(language => language.Key == "de-de" && language.TranslationKey == "german");
         }
     }
 

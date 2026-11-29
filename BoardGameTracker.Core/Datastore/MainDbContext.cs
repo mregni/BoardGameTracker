@@ -530,7 +530,8 @@ public class MainDbContext : IdentityDbContext<ApplicationUser>, IDataProtection
                 new Language {Id = 1, Key = "en-us", TranslationKey = "english"},
                 new Language {Id = 2, Key = "nl-be", TranslationKey = "dutch-belgium"},
                 new Language {Id = 3, Key = "nl-nl", TranslationKey = "dutch-netherlands"},
-                new Language {Id = 4, Key = "es-es", TranslationKey = "spanish"}
+                new Language {Id = 4, Key = "es-es", TranslationKey = "spanish"},
+                new Language {Id = 5, Key = "de-de", TranslationKey = "german"}
             );
     }
 

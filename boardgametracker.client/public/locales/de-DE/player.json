@@ -1,0 +1,122 @@
+{
+  "empty": {
+    "title": "Noch keine Spieler",
+    "button": "Spieler hinzufügen",
+    "description": "Fügen Sie die Leute hinzu, mit denen Sie spielen, um Gewinne und Rivalitäten zu verfolgen."
+  },
+  "back": "Zurück zu den Spielern",
+  "count_other": "{{count}} Spieler",
+  "count_one": "{{count}} Spieler",
+  "count-filtered_one": "{{shown}} von {{count}} Spieler",
+  "count-filtered_other": "{{shown}} von {{count}} Spielern",
+  "notifications": {
+    "created": "Spieler hinzugefügt",
+    "create-failed": "Spielerprofil konnte nicht angelegt werden",
+    "not-found": "Spieler konnte nicht gefunden werden",
+    "deleted": "Spieler gelöscht",
+    "delete-failed": "Spielerprofil konnte nicht gelöscht werden",
+    "updated": "Spieler gespeichert",
+    "update-failed": "Spielerprofil konnte nicht aktualisiert werden"
+  },
+  "name": {
+    "placeholder": "Geben Sie den Namen des Spielers ein",
+    "required": "Spielername ist erforderlich"
+  },
+  "email": {
+    "label": "E-Mail",
+    "placeholder": "E-Mail des Spielers eingeben",
+    "invalid": "Geben Sie eine gültige E-Mail-Adresse ein"
+  },
+  "new": {
+    "button": "Spieler hinzufügen",
+    "save": "Spieler hinzufügen",
+    "title": "Spieler hinzufügen",
+    "players": {
+      "none": "Bisher keine Spieler in dieser Session"
+    }
+  },
+  "update": {
+    "save": "Speichern",
+    "title": "Spieler bearbeiten"
+  },
+  "delete": {
+    "successfull": "Spieler gelöscht",
+    "failed": "Das Löschen der Spieler ist fehlgeschlagen, die Protokolle für weitere Details überprüft.",
+    "description": "Möchten Sie wirklich den Spieler {{name}} löschen? Dies kann nicht rückgängig gemacht werden und löscht alle Spielsitzungen, die mit diesem Spieler verbunden sind."
+  },
+  "cards": {
+    "games": "Spiele",
+    "games-on-loan": "Ausgeliehene Spiele",
+    "most-played-games": "Die meisten gespielten Spiele"
+  },
+  "titles": {
+    "achievements": "Erfolge"
+  },
+  "achievements": {
+    "milestones": "Meilensteine",
+    "feats": "Leistungen",
+    "next": "Weiter: {{goal}}",
+    "complete": "Alle Levels verdient",
+    "locked": "Noch nicht verdient",
+    "levels": "{{earned}} von {{total}} Stufen",
+    "show-locked_one": "Anzeigen {{count}} gesperrt",
+    "show-locked_other": "Anzeigen {{count}} gesperrt",
+    "hide-locked": "Versteckt versteckt"
+  },
+  "account": {
+    "label": "Verknüpftes Konto",
+    "none": "Nicht verlinkt",
+    "moves": "Aktuell mit {{player}} verlinkt; Speichern bewegt den Link hier",
+    "linked-to": "Verlinkt mit {{name}}",
+    "uses-picture": "Verwendet {{username}}s Profilbild.",
+    "own-picture": "Verwendet ein eigenes Bild. Entfernen Sie es, um das Profilbild von {{username}} anzuzeigen.",
+    "link-failed": "Das verknüpfte Konto konnte nicht geändert werden"
+  },
+  "list": {
+    "record_one": "{{wins}} von {{count}} gewinnen",
+    "record_other": "{{wins}} von {{count}} gewinnt",
+    "sort": "Spieler sortieren",
+    "sort-sessions": "Partien",
+    "sort-recent": "Kürzlich",
+    "sort-name": "Name",
+    "no-match": "Keine Spieler stimmen mit „{{query}}“ überein",
+    "clear": "Klarfilter",
+    "error-title": "Spieler konnten nicht geladen werden",
+    "error-description": "Der Server antwortete nicht. Überprüfen Sie, ob es läuft, und versuchen Sie es dann erneut."
+  },
+  "standing": {
+    "ranked": "#{{rank}} von {{count}} auf der Rangliste",
+    "to-rank_one": "Noch {{count}} Partie bis zur Aufnahme in die Rangliste",
+    "to-rank_other": "Noch {{count}} Partien bis zur Aufnahme in die Rangliste"
+  },
+  "actions": {
+    "log-session": "Protokollsitzung",
+    "compare": "Vergleichen"
+  },
+  "record": {
+    "win-rate": "{{value}} Siegquote",
+    "form_one": "Letzte Partie",
+    "form_other": "Letzte {{count}} Partien",
+    "form-summary": "{{won}} gewonnen, {{lost}} verloren",
+    "form-win": "S",
+    "form-loss": "N",
+    "nemesis": "Nemesis"
+  },
+  "no-sessions": {
+    "title": "Noch keine Spiele mit {{name}}",
+    "description": "Erfasse eine Partie, damit hier die Bilanz, die Platzierung und die Erfolge dieses Spielers angezeigt werden."
+  },
+  "missing": {
+    "title": "Spieler nicht gefunden",
+    "description": "Dieser Spieler wurde möglicherweise gelöscht, oder der Link ist falsch."
+  },
+  "session": {
+    "players_one": "{{count}} Spieler",
+    "players_other": "{{count}} Spieler",
+    "won-by": "{{names}} gewonnen"
+  },
+  "rivals": {
+    "title": "Kopf-an-Kopf",
+    "record": "{{wins}} gewonnen, {{losses}} verloren"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "subtitle_one": "Eigene Spiele nicht im {{count}}+ Monat gespielt",
+  "subtitle_other": "Eigene Spiele nicht in {{count}}+ Monaten gespielt",
+  "subtitle-lead": "Eigene Spiele, die nicht in",
+  "change-in-settings": "Änderung in den Einstellungen",
+  "none": {
+    "title": "Nichts im Regal",
+    "description": "Besessene Spiele, die schon lange nicht mehr gespielt wurden, tauchen hier auf."
+  },
+  "no-matches": "Keine Spiele im Regal passen zu diesen Filtern.",
+  "filters": {
+    "show": "Anzeigen",
+    "all": "Alle",
+    "never": "Nie gespielt",
+    "played": "Vorher gespielt",
+    "not-played-in": "Nicht gespielt in",
+    "months_one": "{{count}}+ Monat",
+    "months_other": "{{count}}+ Monate",
+    "owned": "Besitzt",
+    "owned-any": "jederzeit",
+    "owned-1y": "mehr als 1 Jahr",
+    "owned-2y": "mehr als 2 Jahre",
+    "sort": "Sortieren",
+    "sort-unplayed": "Längste Ungespielte",
+    "sort-price": "Preis bezahlt",
+    "sort-owned": "Seither im Besitz",
+    "sort-title": "Titel",
+    "toggle": "Filter",
+    "toggle-active_one": "Filter ({{count}})",
+    "toggle-active_other": "Filter ({{count}})"
+  },
+  "list": {
+    "label": "Spiele im Regal",
+    "game": "Spiel",
+    "last-played": "Letztes gespielt",
+    "paid": "Bezahlt",
+    "count_one": "{{shown}} von {{count}} Spiel",
+    "count_other": "{{shown}} von {{count}} Spielen"
+  },
+  "row": {
+    "owned-since": "im Besitz seit {{date}}",
+    "plays_one": "{{count}} spielen",
+    "plays_other": "{{count}} spielt",
+    "players_one": "{{range}} Spieler",
+    "players_other": "{{range}} Spieler",
+    "never-played": "Nie gespielt",
+    "no-price": "Kein Preis",
+    "planned": "Geplant · {{date}}",
+    "plan": "Plan",
+    "plan-label": "Plan {{title}} für {{night}}",
+    "log-play": "Protokollsitzung",
+    "log-play-label": "Protokollieren Sie eine Partie von {{title}}",
+    "unplan-label": "Entfernen {{title}} aus dem Spieleabend"
+  },
+  "plan": {
+    "added": "{{game}} zu den Vorschlägen für {{night}} hinzugefügt · {{date}}",
+    "undo": "Rückgängig",
+    "removed": "{{game}} wird nicht mehr vorgeschlagen",
+    "failed": "Spiel konnte dem Spieleabend nicht hinzugefügt werden",
+    "undo-failed": "Aktion konnte nicht rückgängig gemacht werden. Entferne das Spiel direkt im Spieleabend.",
+    "no-night": "Kein Spieleabend steht bevor, also gibt es noch nichts, wofür man Spiele planen kann.",
+    "plan-night": "Planen Sie einen Spieleabend"
+  },
+  "money": {
+    "title": "Geld im Regal",
+    "share": "{{share}} der {{total}} für eigene Spiele bezahlt",
+    "never-played": "Nie gespielt",
+    "not-played_one": "Nicht in {{count}}+ Monat gespielt",
+    "not-played_other": "Nicht in {{count}}+ Monaten gespielt",
+    "rest": "Rest der Sammlung",
+    "label": "Von {{total}} bezahlt für eigene Spiele: {{parts}}",
+    "unpriced-one": "{{title}} hat keinen Preis, also ist es nicht im Geld.",
+    "unpriced_one": "{{count}} Spiel im Regal hat keinen Preis, also ist es nicht im Geld.",
+    "unpriced_other": "{{count}} Spiele im Regal haben keinen Preis, also sind sie nicht im Geld.",
+    "sort-by-price": "Sortieren nach Preis bezahlt",
+    "none": "Fügen Sie hinzu, was Sie für Ihre Spiele bezahlt haben, um zu sehen, wie viel Geld im Regal sitzt."
+  },
+  "nudge": {
+    "next": "Nächster Spieleabend: {{title}} auf {{date}}.",
+    "pick": "Wählen Sie ein Spiel aus dem Regal mit Plan.",
+    "planned_one": "{{count}} Spiel kommt aus dem Regal.",
+    "planned_other": "{{count}} Spiele kommen aus dem Regal.",
+    "planned-across_one": "{{count}} Spiel kommt von der Stange über {{nights}} Spieleabende.",
+    "planned-across_other": "{{count}} Spiele kommen über {{nights}} Spieleabende aus dem Regal."
+  },
+  "summary": {
+    "on-shelf_one": "{{shelved}} von {{total}} besaß das Spiel im Regal",
+    "on-shelf_other": "{{shelved}} von {{total}} besaß Spiele im Regal",
+    "never-played_one": "{{count}} nie gespielt",
+    "never-played_other": "{{count}} nie gespielt",
+    "oldest": "Älteste: {{title}}",
+    "oldest-since": "älteste: {{title}}, seit {{date}}"
+  }
+}

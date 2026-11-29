@@ -1,0 +1,13 @@
+{
+  "new": "Protokollsitzung",
+  "title-of": "{{name}} Partien",
+  "title": "Partien",
+  "notifications": {
+    "deleted": "Partie gelöscht",
+    "delete-failed": "Partie konnte nicht gelöscht werden"
+  },
+  "delete": {
+    "title": "Partie löschen",
+    "description": "Möchten Sie diese Partie wirklich löschen?"
+  }
+}

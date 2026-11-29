@@ -1,0 +1,107 @@
+{
+  "empty": {
+    "title": "Noch keine Standorte",
+    "description": "Ein Spielort kann dein Zuhause, die Wohnung von Freunden oder ein Spielecafé sein. Wähle beim Erfassen einer Partie den passenden Ort aus."
+  },
+  "new": {
+    "button": "Standort hinzufügen",
+    "title": "Standort hinzufügen",
+    "description": "Geben Sie den Ortsnamen ein, um einen neuen zu erstellen.",
+    "name": {
+      "required": "Standortname ist erforderlich",
+      "label": "Name"
+    },
+    "save": "Hinzufügen"
+  },
+  "edit": {
+    "title": "Standort bearbeiten"
+  },
+  "notifications": {
+    "created": "Standort hinzugefügt",
+    "create-failed": "Spielort konnte nicht angelegt werden",
+    "failed": "Spielort konnte nicht angelegt werden",
+    "update": "Speicherort gespeichert",
+    "update-failed": "Spielort konnte nicht aktualisiert werden",
+    "deleted": "Ort gelöscht",
+    "delete-failed": "Spielort konnte nicht gelöscht werden"
+  },
+  "delete": {
+    "description": "Standort löschen '{{name}}'?",
+    "in-use": {
+      "title": "Dieser Standort ist in Gebrauch",
+      "sessions_one": "{{count}} Partie ist mit diesem Spielort verknüpft.",
+      "sessions_other": "{{count}} Partien sind damit verknüpft.",
+      "game-nights_one": "{{count}} Spieleabend ist damit verbunden.",
+      "game-nights_other": "{{count}} Spieleabende sind damit verbunden.",
+      "hint": "Verschiebe sie an einen anderen Ort, bevor du sie löschst."
+    },
+    "storage": {
+      "inside_one": "{{count}} Speicherort darin wird auch gelöscht.",
+      "inside_other": "{{count}} Speicherorte darin werden ebenfalls gelöscht.",
+      "unplaced_one": "{{count}} Spiel verliert seinen Speicherort und zeigt in Needs einen Platz auf der Speicherseite.",
+      "unplaced_other": "{{count}}-Spiele verlieren ihren Speicherort und erscheinen in Needs a place auf der Speicherseite."
+    }
+  },
+  "detail": {
+    "back": "Zurück zu den Standorten",
+    "sessions": "Partien",
+    "games": "Spiele gespielt",
+    "players": "Spieler",
+    "play-time": "Spielzeit",
+    "last-played": "Zuletzt gespielt {{when}}",
+    "never-played": "Noch keine Partien hier",
+    "most-played": "Die meisten haben hier gespielt",
+    "top-winners": "Top-Sieger hier",
+    "recent-sessions": "Letzte Partien",
+    "show-all": "Alle {{count}} Partien anzeigen",
+    "show-fewer": "Weniger anzeigen",
+    "winner": "Gewinner:",
+    "no-winner": "Kein Gewinner",
+    "session-count_one": "{{count}} Partie",
+    "session-count_other": "{{count}} Partien",
+    "win-count_one": "{{count}} gewinnen",
+    "win-count_other": "{{count}} gewinnt",
+    "not-found": {
+      "title": "Standort nicht gefunden",
+      "description": "Es könnte gelöscht worden sein, oder der Link ist veraltet."
+    },
+    "load-failed": {
+      "title": "Spielort konnte nicht geladen werden",
+      "description": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    },
+    "more-games_one": "+{{count}} mehr Spiel",
+    "more-games_other": "+{{count}} mehr Spiele",
+    "more-players_one": "+{{count}} mehr Spieler",
+    "more-players_other": "+{{count}} mehr Spieler",
+    "all-sessions": "Alle Partien ({{count}})",
+    "no-sessions-hint": "Wähle diesen Spielort beim Erfassen einer Partie aus. Die Partie erscheint dann hier.",
+    "stored": "Spiele gespeichert",
+    "no-sessions": "Noch keine Sessions hier gespielt.",
+    "storage": {
+      "title": "Lagerung",
+      "open": "Im Lager geöffnet",
+      "empty": "Hier ist noch nichts gespeichert.",
+      "count_one": "Spiel",
+      "count_other": "Spiele"
+    }
+  },
+  "error": {
+    "title": "Spielorte konnten nicht geladen werden",
+    "description": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  },
+  "filter": {
+    "no-matches": "Keine Locations stimmen mit „{{filter}}“ überein",
+    "clear": "Klarfilter"
+  },
+  "tile": {
+    "last-played": "zuletzt gespielt {{when}}",
+    "stored_one": "Spiel gespeichert",
+    "stored_other": "Spiele gespeichert"
+  },
+  "sort": {
+    "label": "Standorte sortieren",
+    "recent": "Kürzlich gespielt",
+    "most-played": "Die meisten spielten",
+    "name": "Name"
+  }
+}

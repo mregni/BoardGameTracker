@@ -1,0 +1,84 @@
+{
+  "save-new": "Protokollsitzung",
+  "save-update": "Partie bearbeiten",
+  "title-new": "Protokollsitzung",
+  "title-update": "Partie bearbeiten",
+  "new": {
+    "notifications": {
+      "created": "Partie protokolliert",
+      "create-failed": "Partie konnte nicht erfasst werden"
+    },
+    "player": {
+      "label": "Spieler",
+      "required": "Spieler ist erforderlich"
+    },
+    "create-player": "Neuer Spieler",
+    "players": {
+      "minimum": "Fügen Sie mindestens einen Spieler zu dieser Partie hinzu"
+    },
+    "duration": {
+      "label": "Dauer",
+      "required": "Eine Dauer ist erforderlich",
+      "positive": "Die Dauer muss größer als 0 sein"
+    },
+    "game": {
+      "label": "Spiel",
+      "placeholder": "Wählen Sie Spiel",
+      "required": "Spiel ist erforderlich"
+    },
+    "start": {
+      "label": "Start",
+      "required": "Startdatum ist erforderlich",
+      "placeholder": "Wählen Sie ein Datum",
+      "future": "Start kann nicht in der Zukunft sein"
+    },
+    "location": {
+      "label": "Standort",
+      "placeholder": "Standort auswählen",
+      "required": "Der Standort ist erforderlich",
+      "none": "Keine Location"
+    },
+    "comment": {
+      "label": "Kommentar"
+    }
+  },
+  "update": {
+    "notifications": {
+      "updated": "Partie gespeichert",
+      "update-failed": "Partie konnte nicht aktualisiert werden"
+    }
+  },
+  "score": {
+    "required": "Score ist erforderlich"
+  },
+  "delete": {
+    "successfull": "Partie gelöscht",
+    "failed": "Partieslöschung fehlgeschlagen, Protokolle für weitere Details überprüfen."
+  },
+  "form": {
+    "game": {
+      "recent": "Kürzlich gespielt",
+      "all": "Alle Spiele"
+    },
+    "players": {
+      "label": "Spieler & Ergebnisse",
+      "label-no-scoring": "Spieler",
+      "search": "Einen Spieler hinzufügen …"
+    },
+    "player": {
+      "score": "Partitur von {{name}}",
+      "score-placeholder": "Punktzahl",
+      "won": "Gewonnen",
+      "first-play": "Erstes Spiel",
+      "remove": "Entfernen {{name}}"
+    }
+  },
+  "coop": {
+    "played": "Gespielte Koop",
+    "result": "Teamergebnis",
+    "won": "Wir haben gewonnen",
+    "lost": "Wir haben verloren",
+    "team-score": "Team Score",
+    "result-required": "Wählen Sie, ob das Team gewonnen oder verloren hat"
+  }
+}

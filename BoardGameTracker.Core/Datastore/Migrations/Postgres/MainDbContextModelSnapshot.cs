@@ -1088,6 +1088,12 @@ namespace BoardGameTracker.Core.Datastore.Migrations.Postgres
                             Id = 4,
                             Key = "es-es",
                             TranslationKey = "spanish"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Key = "de-de",
+                            TranslationKey = "german"
                         });
                 });
 
