@@ -1,0 +1,49 @@
+{
+  "title": "Regeln chat",
+  "menu": "Regeln chat",
+  "ask-button": "Fragen Sie das Handbuch",
+  "ask-button-disabled": "Laden Sie ein Handbuch hoch, bevor Sie den Chat eingeben",
+  "select-game": "Wählen Sie ein Spiel",
+  "all-manuals": "Alle Handbücher",
+  "sources": "Quellen",
+  "untitled-manual": "Manuell",
+  "page": "Seite {{page}}",
+  "unknown-page": "unbekannte Seite",
+  "you": "Du",
+  "assistant": "Assistentin",
+  "thinking": "Denken …",
+  "retry": "Wiedereinziehung",
+  "response-time": "Beantwortet in {{seconds}}s",
+  "top-match": "Top Match",
+  "image-unavailable": "Seitenvorschau nicht verfügbar",
+  "close": "Schließen",
+  "previous": "Vorherige Seite",
+  "next": "Nächste Seite",
+  "download-manual": "Handbuch herunterladen",
+  "click-to-enlarge": "Zum Vergrößern anklicken",
+  "empty": {
+    "no-game": {
+      "title": "Wählen Sie ein Spiel, um zu beginnen",
+      "description": "Wählen Sie ein Spiel oben, um Fragen zu seinem Handbuch zu stellen."
+    },
+    "no-rulebooks": {
+      "title": "Noch keine Anleitungen",
+      "description": "Laden Sie ein PDF-Handbuch auf die Seite eines Spiels hoch, um hier Fragen dazu zu stellen."
+    },
+    "no-manuals": {
+      "title": "Noch kein Handbuch",
+      "description": "Dieses Spiel hat keine Handbücher. Laden Sie zuerst ein Handbuch auf der Spielseite hoch."
+    },
+    "not-indexed": {
+      "title": "Handbuch nicht bereit",
+      "description": "Das Handbuch wird noch indiziert. Schauen Sie gleich wieder vorbei."
+    },
+    "ask-something": "Stellen Sie eine Frage zu den Regeln, um loszulegen."
+  },
+  "composer": {
+    "placeholder": "Stellen Sie eine Frage zu den Regeln …",
+    "disabled-placeholder": "Wählen Sie ein Spiel mit einem indexierten Handbuch, um eine Frage zu stellen.",
+    "send": "Senden"
+  },
+  "rate-limited": "Sie haben in kurzer Zeit viele Fragen gestellt. Warte eine Minute und versuche es noch einmal."
+}

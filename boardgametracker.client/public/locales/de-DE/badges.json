@@ -1,0 +1,174 @@
+{
+  "different-games": {
+    "green": {
+      "title": "Entdecker",
+      "description": "Spiele 3 verschiedene Spiele."
+    },
+    "blue": {
+      "title": "Abenteurer",
+      "description": "Spiele 10 verschiedene Spiele."
+    },
+    "red": {
+      "title": "Sammler",
+      "description": "Spiele 20 verschiedene Spiele."
+    },
+    "gold": {
+      "title": "Spiel Kenner",
+      "description": "Spiele 50 verschiedene Spiele."
+    }
+  },
+  "sessions": {
+    "green": {
+      "title": "Erste Schritte",
+      "description": "Spiele 5 Sessions."
+    },
+    "blue": {
+      "title": "Regelmäßiger Spieler",
+      "description": "10 Partien spielen."
+    },
+    "red": {
+      "title": "Engagierte Gamer",
+      "description": "Spielen Sie 50 Partien."
+    },
+    "gold": {
+      "title": "Partiesmeister",
+      "description": "100 Sessions spielen."
+    }
+  },
+  "wins": {
+    "green": {
+      "title": "Das erste Blut",
+      "description": "Gewinnen Sie 3 Partien."
+    },
+    "blue": {
+      "title": "Siegessucher",
+      "description": "Gewinnen Sie 10 Partien."
+    },
+    "red": {
+      "title": "Meister",
+      "description": "Gewinnen Sie 25 Partien."
+    },
+    "gold": {
+      "title": "Legende",
+      "description": "Gewinnen Sie 50 Partien."
+    }
+  },
+  "duration": {
+    "green": {
+      "title": "Rookie Stunden",
+      "description": "5 Stunden spielen."
+    },
+    "blue": {
+      "title": "Zeitinvestor",
+      "description": "10 Stunden spielen."
+    },
+    "red": {
+      "title": "Veteran Spieler",
+      "description": "50 Stunden spielen."
+    },
+    "gold": {
+      "title": "Zeitherr",
+      "description": "100 Stunden spielen."
+    }
+  },
+  "win-percentage": {
+    "green": {
+      "title": "Glücksstreifen",
+      "description": "Gewinnen Sie 30% von mindestens 5 Partien."
+    },
+    "blue": {
+      "title": "Qualifizierter Spieler",
+      "description": "Gewinnen Sie 50% von mindestens 5 Partien."
+    },
+    "red": {
+      "title": "Dominanz",
+      "description": "Gewinnen Sie 65% von mindestens 5 Partien."
+    },
+    "gold": {
+      "title": "Unaufhaltsam",
+      "description": "Gewinnen Sie 80% von mindestens 5 Partien."
+    }
+  },
+  "solo-specialist": {
+    "green": {
+      "title": "Einsamer Wolf",
+      "description": "Spiele 5 Solo-Sessions."
+    },
+    "blue": {
+      "title": "Solokünstler",
+      "description": "Spiele 10 Solo-Sessions."
+    },
+    "red": {
+      "title": "Meister des Einen",
+      "description": "Spiele 25 Solo-Sessions."
+    },
+    "gold": {
+      "title": "Solo-Legende",
+      "description": "Spielen Sie 50 Solo-Sessions."
+    }
+  },
+  "winning-streak": {
+    "green": {
+      "title": "Heiße Streifen",
+      "description": "Gewinnen Sie 5 Partien hintereinander."
+    },
+    "blue": {
+      "title": "In Flammen",
+      "description": "Gewinnen Sie 10 Partien hintereinander."
+    },
+    "red": {
+      "title": "Unantastbar",
+      "description": "Gewinne 15 Partien hintereinander."
+    },
+    "gold": {
+      "title": "Perfektion",
+      "description": "Gewinnen Sie 25 Partien hintereinander."
+    }
+  },
+  "social-player": {
+    "green": {
+      "title": "Freundlich",
+      "description": "Spielen Sie mit 5 verschiedenen Spielern."
+    },
+    "blue": {
+      "title": "Sozialer Schmetterling",
+      "description": "Spielen Sie mit 10 verschiedenen Spielern."
+    },
+    "red": {
+      "title": "Community Builder GmbH",
+      "description": "Spielen Sie mit 25 verschiedenen Spielern."
+    },
+    "gold": {
+      "title": "Personen Person",
+      "description": "Spielen Sie mit 50 verschiedenen Spielern."
+    }
+  },
+  "close-win": {
+    "title": "Foto-Finish",
+    "description": "Gewinnen Sie mit einem Unterschied von 2 oder weniger Punkten."
+  },
+  "close-loss": {
+    "title": "Fast da",
+    "description": "Verlieren Sie mit einem Unterschied von 2 oder weniger Punkten."
+  },
+  "marathon-runner": {
+    "title": "Marathonläufer",
+    "description": "Spielen Sie eine Partie von mindestens 4 Stunden."
+  },
+  "first-try": {
+    "title": "Erstversuchen",
+    "description": "Gewinne ein Spiel beim ersten Versuch."
+  },
+  "learning-curve": {
+    "title": "Lernkurve",
+    "description": "Zeigen Sie eine Verbesserung, indem Sie für 3 aufeinanderfolgende Partien für dasselbe Spiel besser punkten."
+  },
+  "monthly-goal": {
+    "title": "Monatliches Ziel",
+    "description": "Spielen Sie mehr als 20 Spielsitzungen innerhalb eines Monats."
+  },
+  "consistent-schedule": {
+    "title": "Konsistenter Zeitplan",
+    "description": "Spielen Sie mindestens eine Spielsitzung jeden Samstag für 10 aufeinanderfolgende Wochen."
+  }
+}

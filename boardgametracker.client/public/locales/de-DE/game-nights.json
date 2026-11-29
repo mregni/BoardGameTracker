@@ -1,0 +1,388 @@
+{
+  "rsvp": {
+    "title": "Verwalten von Rückmeldung",
+    "host": "Gastgeber · immer kommen",
+    "subtitle": "{{title}} · {{date}}",
+    "coming": "Kommen",
+    "maybe": "Vielleicht",
+    "invited_one": "{{count}} eingeladen",
+    "invited_other": "{{count}} eingeladen",
+    "summary": {
+      "coming_one": "{{count}} kommt",
+      "coming_other": "{{count}} kommt",
+      "maybe_one": "{{count}} vielleicht",
+      "maybe_other": "{{count}} vielleicht",
+      "pending_one": "{{count}} keine Antwort",
+      "pending_other": "{{count}} keine Antwort",
+      "declined_one": "{{count}} nicht kommen",
+      "declined_other": "{{count}} nicht kommen"
+    },
+    "player-status": "Antwort von {{name}}",
+    "remove": "Entfernen {{name}} von diesem Spieleabend",
+    "confirm-remove": "Entfernen?",
+    "invite-more": "Laden Sie mehr Spieler ein",
+    "search-players": "Spieler suchen …",
+    "no-players-found": "Keine Spieler gefunden",
+    "invite": "Einladen {{name}}",
+    "invite-link": "Link einladen",
+    "copy": "Kopieren",
+    "no-answer": "Keine Antwort",
+    "not-coming": "Nicht kommen",
+    "avatar-label": "{{name}}: {{state}}",
+    "show-all": "Alle {{count}} eingeladen anzeigen",
+    "coming-of": "{{coming}} von {{total}} kommen",
+    "host-name": "{{name}} (Gastgeber)"
+  },
+  "empty": {
+    "title": "Noch keine Spieleabende",
+    "upcoming": "Keine kommenden Spieleabende",
+    "description": "Planen Sie einen Abend, laden Sie Ihre Gruppe ein und sehen Sie, wer kommt. Was gespielt wird, zeigt sich danach hier.",
+    "upcoming-hint": "Wählen Sie ein Datum und laden Sie die Gruppe ein."
+  },
+  "delete": {
+    "title": "Spieleabend löschen",
+    "description": "„{{title}}“ löschen? Das kann man nicht rückgängig machen.",
+    "running_one": "{{count}} das laufende Spiel wird verworfen.",
+    "running_other": "{{count}} Laufspiele werden verworfen.",
+    "sessions_one": "{{count}} erfasste Partie bleibt erhalten und wird von diesem Spieleabend getrennt.",
+    "sessions_other": "{{count}} erfasste Partien bleiben erhalten und werden von diesem Spieleabend getrennt.",
+    "rsvps": "Rückmeldung werden gelöscht."
+  },
+  "title": "Spieleabende",
+  "create": {
+    "button": "Spieleabend hinzufügen",
+    "title": "Spieleabend hinzufügen",
+    "save": "Hinzufügen"
+  },
+  "edit": {
+    "title": "Spieleabend bearbeiten",
+    "save": "Speichern"
+  },
+  "upcoming": "Bevorstehend",
+  "past": "Vergangenheit",
+  "card": {
+    "suggested-games": "Gastgeber schlägt vor:",
+    "copy-link": "Einladungslink kopieren",
+    "copied": "Kopiert in die Zwischenablage",
+    "copy-failed": "Link konnte nicht kopiert werden",
+    "manage-rsvps": "Verwalten von Rückmeldung",
+    "email-invites": "E-Mail lädt ein",
+    "invites-sent": "Gesendete Einladungen: {{sent}}",
+    "invites-failed": "Einladungen konnten nicht gesendet werden",
+    "when": "{{when}} · {{time}}",
+    "host": "Gastgeber: {{host}}",
+    "live": "Heute Abend · jetzt spielen",
+    "actions": "Aktionen für {{title}}",
+    "waiting": "Warten auf {{names}}",
+    "live-since": "Spielen seit {{time}}",
+    "running_one": "{{count}} Spiel auf dem Tisch",
+    "running_other": "{{count}} Spiele auf dem Tisch",
+    "maybe-names": "Vielleicht: {{names}}",
+    "declined-names": "Nicht kommen: {{names}}"
+  },
+  "plan": {
+    "starts": "Beginn: {{when}} · {{date}} · {{time}}",
+    "rsvps": "Rückmeldungen",
+    "waiting_one": "{{count}} invitee hat noch nicht geantwortet. Schicken Sie ihnen den Link.",
+    "waiting_other": "{{count}} Eingeladene haben noch nicht geantwortet. Schicken Sie ihnen den Link.",
+    "no-games": "Noch keine Spiele geplant"
+  },
+  "invites": {
+    "title": "E-Mail die Einladungen?",
+    "description_one": "{{count}} lädte eingeladen, der nicht beantwortet hat, erhält eine E-Mail mit dem Rückmeldung-Link für {{title}}:",
+    "description_other": "{{count}} Eingeladene, die noch nicht beantwortet haben, erhalten eine E-Mail mit dem Rückmeldung-Link für {{title}}:",
+    "nobody": "Niemand, der nicht geantwortet hat {{title}} hat eine E-Mail-Adresse, also gibt es nichts zu senden.",
+    "without-email_one": "Keine E-Mail-Adresse, nicht per E-Mail verschickt: {{names}}",
+    "without-email_other": "Keine E-Mail-Adresse, nicht per E-Mail verschickt: {{names}}",
+    "send_one": "Senden Sie {{count}} E-Mail",
+    "send_other": "Senden Sie {{count}} E-Mails",
+    "email-disabled": "E-Mail ist nicht auf dem Server eingerichtet, sodass Einladungen nicht verschickt werden können.",
+    "public-url-missing": "Legen Sie die öffentliche URL unter Einstellungen > Allgemein fest, bevor Sie Einladungen versenden.",
+    "ask-admin": "Bitten Sie einen Administrator, E-Mail-Einladungen einzurichten."
+  },
+  "form": {
+    "title": {
+      "label": "Titel",
+      "placeholder": "Freitag Spiele"
+    },
+    "start": {
+      "label": "Datum"
+    },
+    "location": {
+      "label": "Standort",
+      "placeholder": "Standort auswählen"
+    },
+    "host": {
+      "label": "Gastgeber",
+      "placeholder": "Wählen Sie Gastgeber"
+    },
+    "invited-players": {
+      "label": "Eingeladene Spieler",
+      "description": "Wählen Sie Spieler, um einzuladen"
+    },
+    "suggested-games": {
+      "label": "Empfohlene Spiele",
+      "description": "Wählen Sie Spiele, die vorgeschlagen werden sollen"
+    },
+    "notes": {
+      "label": "Notizen"
+    }
+  },
+  "notifications": {
+    "created": "Game night erstellt",
+    "create-failed": "Spieleabend konnte nicht angelegt werden",
+    "updated": "Spieleabend gespeichert",
+    "update-failed": "Spieleabend konnte nicht aktualisiert werden",
+    "deleted": "Spieleabend gelöscht",
+    "delete-failed": "Spieleabend konnte nicht gelöscht werden",
+    "rsvp-updated": "Antwort gespeichert",
+    "rsvp-update-failed": "Rückmeldung konnte nicht aktualisiert werden"
+  },
+  "validation": {
+    "title-required": "Titel ist erforderlich",
+    "location-required": "Der Standort ist erforderlich",
+    "host-required": "Gastgeber ist erforderlich"
+  },
+  "past-night": {
+    "attended-count_one": "{{count}} besucht",
+    "attended-count_other": "{{count}} besucht",
+    "nothing-logged": "Keine Spiele protokolliert",
+    "games-played_one": "{{count}} Spiel gespielt",
+    "games-played_other": "{{count}} Spiele gespielt",
+    "most-wins": "Die meisten Siege",
+    "show-older_one": "Zeigen {{count}} ältere Nacht",
+    "show-older_other": "Zeigen {{count}} ältere Spieleabende",
+    "shared-most-wins": "Die meisten Gewinne geteilt",
+    "show-fewer": "Weniger Spieleabende anzeigen",
+    "played": "Gespielt: {{games}}"
+  },
+  "detail": {
+    "back": "Spieleabende",
+    "not-found": {
+      "title": "Spieleabend nicht gefunden",
+      "description": "Es könnte gelöscht worden sein, oder der Link ist veraltet."
+    }
+  },
+  "play": {
+    "start": {
+      "button": "Starten Sie ein Spiel",
+      "title": "Starten Sie ein Spiel",
+      "game": "Spiel",
+      "players": "Wer spielt?",
+      "save": "Start",
+      "coop-default": "Co-op-Spiel: Sie wählen \"Wir haben gewonnen\" oder \"Wir haben verloren\", wenn Sie es beenden.",
+      "coop-optional": "Dieses Spiel kann koop gespielt werden: Sie können es einschalten, wenn Sie es beendet haben.",
+      "busy": "{{name}} spielt {{game}}"
+    },
+    "log": {
+      "button": "Protokollsitzung",
+      "title": "Protokollsitzung"
+    },
+    "finish": {
+      "button": "Ende",
+      "title": "Fertig {{game}}",
+      "subtitle": "Beginn: {{time}} · {{duration}} · {{location}}"
+    },
+    "discard": {
+      "button": "{{game}}",
+      "title": "Dieses Spiel entsorgen?",
+      "description": "Das laufende Spiel wird entfernt und keine Partie wird gespeichert.",
+      "confirm": "Ablegen"
+    },
+    "games": {
+      "tonight": "Heute Abend & geplant"
+    },
+    "leave-out-hint": "Tippen Sie auf einen Spieler, um ihn wegzulassen",
+    "leave-out": "Lassen Sie {{name}} aus",
+    "save": "Partie speichern",
+    "now-playing": "Jetzt spielen: {{game}}",
+    "running": "Beginn: {{time}} · {{duration}} · {{players}}",
+    "again": "Spielen Sie noch einmal:",
+    "again-game": "Spielen {{game}} noch einmal",
+    "notifications": {
+      "started": "Das Spiel begann",
+      "start-failed": "Spiel konnte nicht gestartet werden",
+      "discarded": "Laufspiel verworfen",
+      "discard-failed": "Laufende Partie konnte nicht verworfen werden"
+    }
+  },
+  "summary": {
+    "games-played": "Spiele gespielt",
+    "play-time": "Zeit in Spielen",
+    "leading": "Heute Abend führen",
+    "night-winner": "Nachtsieger",
+    "no-winner": "Noch kein Gewinner",
+    "wins_one": "{{won}} von {{count}} Spiel gewonnen",
+    "wins_other": "{{won}} von {{count}} Spiele gewonnen"
+  },
+  "played": {
+    "tonight": "Heute Abend gespielt",
+    "after": "Gespielt",
+    "empty": "Noch hat nichts gespielt. Tippen Sie auf \"Starten Sie ein Spiel\", wenn ein Spiel beginnt; Datum, Uhrzeit, Ort und Spieler werden für Sie ausgefüllt.",
+    "empty-reader": "Noch hat nichts gespielt.",
+    "empty-after": "Für diesen Spieleabend wurde nichts protokolliert. Verwenden Sie „Protokollsitzung“, um das Spiel hinzugefügt zu haben.",
+    "empty-ended": "Für diesen Spieleabend wurde nichts protokolliert.",
+    "won": "Gewann"
+  },
+  "table": {
+    "title": "Am Tisch",
+    "host": "· Gastgeber",
+    "edit": "Editieren, wer hier ist",
+    "expected": "Erwartete Spieler",
+    "nobody": "Noch ist noch niemand hier."
+  },
+  "planned": {
+    "title": "Geplante Spiele",
+    "played": "gespielt",
+    "playing": "Jetzt spielen",
+    "start-game": "{{game}} starten",
+    "bring-along": "Bringen Sie mit",
+    "at-location": "Bei {{location}}",
+    "loaned": "Ausgeliehen",
+    "to-bring_one": "{{count}} mitbringen",
+    "to-bring_other": "{{count}} mitbringen"
+  },
+  "end": {
+    "button": "Endnacht",
+    "title": "Diesen Spieleabend beenden?",
+    "description": "An diesem Spieleabend kann nichts gestartet oder eingeloggt werden, bis es wieder geöffnet wird.",
+    "running-hint": "Beenden oder verwerfen Sie zuerst die laufenden Spiele",
+    "reopen": "Wiedereröffnen Nacht",
+    "notifications": {
+      "ended": "Spieleabend beendet",
+      "end-failed": "Spieleabend konnte nicht beendet werden",
+      "reopened": "Spieleabend wieder geöffnet",
+      "reopen-failed": "Spieleabend konnte nicht wieder geöffnet werden"
+    }
+  },
+  "view": {
+    "label": "Ansicht",
+    "nights": "Spieleabende",
+    "stats": "Statistik"
+  },
+  "stats": {
+    "logged_one": "Für {{count}} von {{total}} Spieleabenden wurden Partien erfasst",
+    "logged_other": "Für {{count}} von {{total}} Spieleabenden wurden Partien erfasst",
+    "empty": {
+      "title": "Noch keine Spieleabende für die Auswertung",
+      "description": "Die Statistik berücksichtigt Spieleabende mit erfassten Partien sowie abgeschlossene Spieleabende. Erfasse Partien direkt beim Spieleabend, damit sie hier erscheinen."
+    },
+    "tiles": {
+      "nights": "Spieleabende",
+      "every-week_one": "Etwa eine jede Woche",
+      "every-week_other": "Etwa eine alle {{count}} Wochen",
+      "every-day_one": "Etwa einen jeden Tag",
+      "every-day_other": "Etwa eins alle {{count}} Tage",
+      "games": "Spiele gespielt",
+      "per-night": "{{value}} pro Nacht",
+      "play-time": "Zeit in Spielen",
+      "table": "Durchschnittliche Tabelle",
+      "table-hint": "Spieler pro Nacht"
+    },
+    "winners": {
+      "title": "Nachtsieger",
+      "subtitle": "Die meisten Siege an diesem Abend · geteilter Platz bei Gleichstand",
+      "nights_one": "{{count}} Nacht",
+      "nights_other": "{{count}} Spieleabende",
+      "games-won_one": "{{count}} Spiel gewonnen",
+      "games-won_other": "{{count}} Spiele gewonnen",
+      "share": "{{value}} der Spieleabende",
+      "bar_one": "{{name}}: {{won}} von {{count}} Nacht gewonnen",
+      "bar_other": "{{name}}: {{won}} von {{count}} Spieleabende gewonnen",
+      "footer": "Gerankt nach gewonnenen Nächten; die Bar ist der Anteil ihrer Spieleabende, die sie gewonnen haben.",
+      "ties_one": "{{count}} die Nacht endete in einem Unentschieden und zählt für jeden Gewinner.",
+      "ties_other": "{{count}} Spieleabende endeten in einer Krawatte und zählen für jeden Gewinner.",
+      "empty": "Noch hat noch niemand eine Nacht gewonnen."
+    },
+    "history": {
+      "title": "Nachtsieger Geschichte",
+      "all_one": "Alle {{count}} Nacht",
+      "all_other": "Alle {{count}} Spieleabende",
+      "less": "Weniger anzeigen",
+      "games_one": "{{count}} Spiel",
+      "games_other": "{{count}} Spiele",
+      "score": "{{wins}} von {{total}}",
+      "streak": "{{count}} in einer Reihe",
+      "no-winner": "Kein Gewinner",
+      "no-sessions": "Keine Partien protokolliert",
+      "coop-shared_one": "{{count}} teilt sich die Nacht",
+      "coop-shared_other": "Alle {{count}} teilen sich die Nacht",
+      "coop-only": "Nur Co-op",
+      "so-far": "bis jetzt"
+    },
+    "games": {
+      "title": "Die meisten spielten bei Spieleabenden",
+      "nights_one": "bei {{count}} Nacht",
+      "nights_other": "bei {{count}} Spieleabende",
+      "planned": "geplant {{count}}×",
+      "times": "{{count}}×",
+      "bar_one": "{{name}}: gespielt {{count}} Zeit",
+      "bar_other": "{{name}}: gespielt {{count}} mal",
+      "never-played": "Geplant, aber nie gespielt:",
+      "empty": "Noch keine Spiele in Spieleabenden gespielt."
+    },
+    "streaks": {
+      "title": "Streifen",
+      "winner-current": "{{name}} gewann die letzten {{count}} Spieleabende",
+      "winner-current-hint": "Aktuelle Streifen",
+      "winner-record": "Rekord: {{name}} mit {{count}} ({{from}} – {{to}})",
+      "winner-longest": "{{name}} hat {{count}} Spieleabende in Folge gewonnen",
+      "winner-longest-hint": "Längste Strähne · {{from}} – {{to}}",
+      "attendance": "{{name}} kam zu {{count}} Spieleabende in einer Reihe",
+      "attendance-hint": "Aktuelle Anwesenheitsserie · seit {{date}}",
+      "game": "{{name}} gespielt bei {{count}} Spieleabende in einer Reihe",
+      "game-current": "Aktuelle Spielserie · seit {{date}}",
+      "game-longest": "Längste Spielserie · {{from}} – {{to}}",
+      "empty": "Noch keine Streifen: Eine Serie beginnt in zwei Nächten hintereinander."
+    },
+    "attendance": {
+      "title": "Anwesenheit",
+      "of_one": "von {{count}} Nacht",
+      "of_other": "von {{count}} Spieleabende",
+      "hosted": "Gastgeber {{count}}×",
+      "bar_one": "{{name}} nahm an {{attended}} von {{count}} Spieleabend teil",
+      "bar_other": "{{name}} nahm an {{attended}} von {{count}} Spieleabenden teil",
+      "select": "Zeige die letzten Spieleabende von {{name}}",
+      "recent_one": "Gestern Abend",
+      "recent_other": "Letzte {{count}} Spieleabende",
+      "came": "kam",
+      "absent": "Nicht da",
+      "dot": "{{title}} · {{date}}: {{state}}",
+      "empty": "Noch war noch niemand am Tisch markiert."
+    },
+    "records": {
+      "title": "Aufzeichnungen",
+      "longest-night": "Die längste Nacht",
+      "night-length": "Erstes Spiel beginnt bis zum letzten Spielende",
+      "most-games": "Die meisten Spiele in einer Nacht",
+      "biggest-table": "Größter Tisch",
+      "latest-finish": "Neuestes Finish",
+      "night": "{{title}} · {{date}}",
+      "games_one": "{{count}} Spiel",
+      "games_other": "{{count}} Spiele",
+      "mostly": "überwiegend {{name}}",
+      "finish": "{{title}} · {{game}}, {{duration}}",
+      "empty": "Noch keine Aufzeichnungen."
+    }
+  },
+  "live": "Jetzt spielen",
+  "attendance": {
+    "title": "Wer ist hier?",
+    "hint": "Markiere noch jemanden, der gekommen ist.",
+    "present": "Hier",
+    "absent": "Nicht hier",
+    "played": "Heute Abend gespielt",
+    "save": "Speichern",
+    "notifications": {
+      "saved": "Anwesenheit gespeichert",
+      "save-failed": "Teilnahme konnte nicht gespeichert werden"
+    },
+    "playing": "Jetzt spielen"
+  },
+  "load-error": {
+    "title": "Spieleabende konnten nicht geladen werden",
+    "description": "Der Server antwortete nicht. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "retry": "Versuchen Sie es noch einmal"
+  },
+  "loading": "Spieleabende werden geladen …"
+}

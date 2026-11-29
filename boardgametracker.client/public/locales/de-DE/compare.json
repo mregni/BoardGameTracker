@@ -1,0 +1,112 @@
+{
+  "title": "Spieler vs Spieler",
+  "select-player": "Wählen Sie einen Spieler",
+  "vs": "VS",
+  "swap": "Spieler tauschen",
+  "updating": "Aktualisieren des Vergleichs",
+  "change-left": "Ändern Sie den linken Spieler, jetzt {{player}}",
+  "change-right": "Ändern Sie den richtigen Spieler, jetzt {{player}}",
+  "games_one": "{{count}} Partie",
+  "games_other": "{{count}} Partien",
+  "record": {
+    "label": "Bilanz aller gemeinsamen Partien",
+    "wins_zero": "Noch keine Gewinne für {{player}}",
+    "wins_one": "Gewinn für {{player}}",
+    "wins_other": "Gewinne für {{player}}",
+    "leads": "{{player}} führt",
+    "won": "{{player}} gewonnen",
+    "someone-else": "Auch nicht gewonnen von",
+    "summary_one": "{{count}} gemeinsame Partie: {{playerOne}} gewann {{one}}, {{playerTwo}} gewann {{two}}, {{others}} gewann keiner von beiden",
+    "summary_other": "{{count}} gemeinsame Partien: {{playerOne}} gewann {{one}}, {{playerTwo}} gewann {{two}}, {{others}} gewann keiner von beiden",
+    "same-team": "Das gleiche Co-op-Team",
+    "same-team-value": "{{total}} (won {{won}}, verloren {{lost}})",
+    "summary-team_one": "{{total}}-mal im selben Koop-Team ({{won}} gewonnen, {{lost}} verloren)",
+    "summary-team_other": "{{total}}-mal im selben Koop-Team ({{won}} gewonnen, {{lost}} verloren)"
+  },
+  "form": {
+    "title_one": "Letzte gemeinsame Partie",
+    "title_other": "Letzte {{count}} Partien zusammen",
+    "order": "(älteste → Neuestes)",
+    "label": "Letzte gemeinsame Partien, älteste zuerst: {{list}}",
+    "both": "Beide haben gewonnen",
+    "other": "Keiner von beiden hat gewonnen",
+    "streak_one": "{{player}} {{count}} in einer Reihe",
+    "streak_other": "{{player}} {{count}} in einer Reihe",
+    "same-team-won": "Das gleiche Team, gewonnen",
+    "same-team-lost": "Das gleiche Team, verloren"
+  },
+  "tiles": {
+    "games-together": "Partien",
+    "since": "seit {{date}}",
+    "time-together": "Spielzeit",
+    "average": "Ø {{duration}} pro Partie",
+    "most-played": "Die meisten spielten",
+    "closest": "Am Nächsten",
+    "points_one": "{{value}} Pkt.",
+    "points_other": "{{value}} Pkt.",
+    "closest-winner": "{{game}} · {{player}} gewonnen",
+    "closest-other": "{{game}} · jemand anderes hat gewonnen",
+    "closest-both": "{{game}} · beide gewonnen",
+    "closest-none": "{{game}} · kein Gewinner",
+    "title": "Zusammen"
+  },
+  "per-game": {
+    "title": "Pro Spiel",
+    "sort": "Sortieren",
+    "most-played": "Die meisten spielten",
+    "biggest-lead": "Größter Unterschied",
+    "game": "Spiel",
+    "wins": "Gewinne",
+    "average": "Ø {{one}} – {{two}}",
+    "no-scores": "Keine Scores",
+    "others_one": "{{count}} auch nicht gewonnen von",
+    "others_other": "{{count}} auch nicht gewonnen von",
+    "row_one": "{{game}}: {{playerOne}} {{one}}, {{playerTwo}} {{two}}, ohne Sieg für beide: {{count}}",
+    "row_other": "{{game}}: {{playerOne}} {{one}}, {{playerTwo}} {{two}}, ohne Sieg für beide: {{count}}",
+    "show-all_one": "Alle anzeigen {{count}} Spiel",
+    "show-all_other": "Alle {{count}} Spiele anzeigen",
+    "show-less": "Weniger anzeigen",
+    "coop": "Koop",
+    "same-team_one": "Das gleiche Team · gewonnen {{won}} von {{count}}",
+    "same-team_other": "Das gleiche Team · gewonnen {{won}} von {{count}}",
+    "same-team-extra_one": "+{{count}} dasselbe Team",
+    "same-team-extra_other": "+{{count}} dasselbe Team",
+    "scores": "{{one}} – {{two}}"
+  },
+  "best-worst": {
+    "title": "Die stärksten Spiele",
+    "none": "Noch nichts",
+    "note_one": "Nur Spiele, die zusammen gespielt werden, mindestens {{count}} Zeit.",
+    "note_other": "Nur Spiele, die zusammen gespielt werden, mindestens {{count}} Zeiten."
+  },
+  "recent": {
+    "title": "Letzte Partien zusammen",
+    "both-won": "Beide haben gewonnen",
+    "no-winner": "Kein Gewinner",
+    "same-team": "Das gleiche Team"
+  },
+  "overall": {
+    "title": "Alle Partien, auch getrennt gespielte",
+    "wins": "Gewinne",
+    "win-rate": "Siegquote",
+    "games": "Partien",
+    "play-time": "Spielzeit",
+    "higher": "höher",
+    "stat": "Kennzahl"
+  },
+  "no-games-together": {
+    "title": "Noch keine Partien zusammen",
+    "description": "{{playerOne}} und {{playerTwo}} haben noch nicht zusammen gespielt."
+  },
+  "empty": {
+    "insufficient-players": {
+      "title": "Nicht genügend Spieler, um zu vergleichen",
+      "description": "Nicht genügend Spieler in Ihrer Datenbank, um Statistiken und Kopf-an-Kopf-Leistung zu vergleichen."
+    },
+    "no-players": {
+      "title": "Keine Spieler zum Vergleich verfügbar",
+      "description": "Sie haben derzeit keine Spieler in der Datenbank. Bitte fügen Sie Spieler hinzu, um die Vergleichsfunktion zu nutzen."
+    },
+    "button": "Zur Seite der Spieler gehen"
+  }
+}

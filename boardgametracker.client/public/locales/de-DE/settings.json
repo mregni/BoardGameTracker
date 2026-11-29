@@ -1,0 +1,495 @@
+{
+  "date-format": {
+    "label": "Datumsformat",
+    "required": "Datumsformat ist erforderlich",
+    "invalid": "Verwenden Sie ein Datumsmuster wie dd/MM/yyyy oder yyyy-MM-dd"
+  },
+  "time-format": {
+    "label": "Zeitformat",
+    "required": "Zeitformat ist erforderlich",
+    "invalid": "Verwenden Sie ein Zeitmuster wie HH:mm oder h:mm a"
+  },
+  "currency": {
+    "label": "Währung",
+    "required": "Währung ist erforderlich"
+  },
+  "save": {
+    "button": "Einstellungen speichern",
+    "failed": "Einstellungen konnten nicht gespeichert werden",
+    "successfull": "Gespeicherte Einstellungen"
+  },
+  "general": {
+    "public-url": {
+      "title": "Öffentliche Adresse",
+      "description": "Die Adresse, mit der die Leute BoardGameTracker erreichen; E-Mail-Links und Single-Sign-On-Punkt.",
+      "label": "Öffentliche URL",
+      "placeholder": "https://games.example.com",
+      "invalid": "Geben Sie eine gültige http(s) URL ein",
+      "not-set": "Nicht eingestellt. Einladungs- und Passwort-Reset-E-Mails werden nicht gesendet, und Single Sign-On verwendet die Adresse, auf der Sie die App öffnen.",
+      "insecure-warning": "Die öffentliche URL verwendet http, während BoardGameTracker über https geöffnet wird. Links in E-Mails, Rückmeldung-Einladungen und Single-Sign-On-Weiterleitungen verwenden die unsichere Adresse.",
+      "host-mismatch-warning": "Die öffentliche URL zeigt auf einen anderen Host als {{host}}. Links in E-Mails, Rückmeldung-Einladungen und Single-Sign-On-Weiterleitungen verwenden diesen Host.",
+      "sso-warning": "Single Sign-on funktioniert nicht mehr mit einer http-Adresse.",
+      "sso-confirm": {
+        "title": "Stoppen Sie Single-Sign-On?",
+        "description": "Single-Sign-on stoppt für alle, auf jeder Adresse, bis die öffentliche URL wieder https ist.",
+        "confirm": "Speichern und Stoppen von Single-Sign-On"
+      }
+    },
+    "ui-language": {
+      "label": "Sprache",
+      "required": "Sprache ist erforderlich"
+    },
+    "title": "Allgemeine Einstellungen",
+    "description": "Ändern Sie die allgemeinen Einstellungen der Anwendung.",
+    "regional": {
+      "title": "Sprache und Formate",
+      "language": "Sprache",
+      "currency": "Währung",
+      "date-format": "Datumsformat",
+      "time-format": "Zeitformat"
+    }
+  },
+  "shame": {
+    "title": "Ungespielte Spiele",
+    "enabled": {
+      "label": "Übersicht ungespielter Spiele aktivieren",
+      "description": "Verfolgen Sie Spiele, die seit einiger Zeit nicht mehr gespielt wurden."
+    },
+    "months": {
+      "label": "Monatsschwelle",
+      "invalid": "Geben Sie mindestens 1 Monat ein"
+    }
+  },
+  "game-nights": {
+    "title": "Spieleabende",
+    "enabled": {
+      "label": "Spieleabende aktivieren",
+      "description": "Planen Sie Spieleabende und sammeln Sie Antworten."
+    },
+    "rsvp-authentication": {
+      "label": "Authentifizierung für Rückmeldung erforderlich",
+      "description": "Nur angemeldete Benutzer können Einladungen beantworten."
+    }
+  },
+  "advanced": {
+    "version-track": {
+      "label": "Versionsspur",
+      "description": "Entscheiden Sie sich dafür, auf stabilen Releases zu bleiben oder zu Beta-Versionen zu wechseln, um frühzeitig auf neue Funktionen zuzugreifen.",
+      "stable": {
+        "label": "Stabil",
+        "description": "Holen Sie sich nur stabile Releases."
+      },
+      "beta": {
+        "label": "Beta",
+        "description": "Erhalten Sie Beta-Versionen mit frühem Zugriff auf neue Funktionen."
+      }
+    },
+    "updates": {
+      "title": "Update-Check",
+      "enabled": {
+        "label": "Update-Prüfung aktivieren",
+        "description": "Prüft nach neuen Versionen und zeigt sie in der Seitenleiste."
+      }
+    },
+    "bug": "Einen Bug melden",
+    "translate": "Helfen Sie uns, die App zu übersetzen",
+    "danger": {
+      "title": "Gefahrenzone",
+      "reset": {
+        "button": "Daten zurücksetzen",
+        "confirm": {
+          "title": "Daten zurücksetzen",
+          "description": "Löscht alle Spiele, Partien, Spieler, Orte, Ausleihe, Spieleabende, Abzeichen, Bilder und hochgeladene Handbücher. Einstellungen und Benutzerkonten bleiben. Das kann nicht rückgängig gemacht werden.",
+          "keyword": "ZURÜCKSETZEN",
+          "input-label": "Geben Sie RESET zur Bestätigung ein",
+          "button": "Daten zurücksetzen"
+        }
+      },
+      "factory-reset": {
+        "button": "Werks-Reset",
+        "confirm": {
+          "title": "Werks-Reset",
+          "description": "Löscht alle Daten, Einstellungen und Benutzerkonten und meldet Sie ab. Das kann nicht rückgängig gemacht werden.",
+          "keyword": "FABRIK ZURÜCKSETZEN",
+          "input-label": "Typ FACTORY ZURÜCKSETZEN zur Bestätigung",
+          "button": "Werks-Reset alles",
+          "admin-account": "Das Admin-Konto kommt mit seinem First-Login-Passwort zurück.",
+          "admin-account-link": "Wie ist es gesetzt?"
+        }
+      },
+      "notifications": {
+        "reset-success": "Daten zurücksetzen",
+        "reset-failed": "Daten konnten nicht zurückgesetzt werden",
+        "factory-reset-failed": "Werkseinstellungen konnten nicht wiederhergestellt werden"
+      }
+    }
+  },
+  "sidebar": {
+    "general": {
+      "title": "Allgemein",
+      "description": "Sprache, Formate, öffentliche URL"
+    },
+    "shelf-of-shame": {
+      "title": "Ungespielte Spiele",
+      "description": "Wenn ein Spiel als ungespielt gilt"
+    },
+    "advanced": {
+      "title": "Fortgeschrittene",
+      "description": "Updates und Datenrücksetzung"
+    },
+    "game-nights": {
+      "title": "Spieleabende",
+      "description": "Planung und Rückmeldung"
+    },
+    "bgg": {
+      "title": "Integrationen",
+      "description": "BoardGameGeek & Preisuhr"
+    },
+    "account": {
+      "title": "Konto",
+      "description": "Profil- & Benutzerverwaltung",
+      "description-user": "Profil & Passwort"
+    },
+    "sso": {
+      "title": "Einzelzeichen",
+      "description": "Identitätsanbieter"
+    }
+  },
+  "bgg": {
+    "title": "BoardGameGeek API GmbH",
+    "description": "Mit einem API-Schlüssel können Sie Spiele und Ihre Sammlung von BoardGameGeek suchen und importieren.",
+    "status": {
+      "not-configured": "API-Schlüssel nicht konfiguriert"
+    },
+    "api-key": {
+      "label": "BGG API-Schlüssel",
+      "placeholder": "Geben Sie Ihren BGG API-Schlüssel ein",
+      "save": "API-Schlüssel speichern",
+      "clear": "API-Schlüssel entfernen",
+      "clear-hint": "Speichern Sie die Einstellungen, um die Entfernung anzuwenden.",
+      "read-only": "Der API-Schlüssel wird nur gelesen.",
+      "read-only-description": "Der API-Schlüssel wird über die Umgebungsvariable BGG_API_KEY verwaltet und kann hier nicht geändert werden.",
+      "help-description": "Holen Sie sich einen Schlüssel von der BoardGameGeek <requestPage> Anfrageseite </requestPage>."
+    }
+  },
+  "account": {
+    "profile": {
+      "title": "Mein Konto",
+      "display-name": {
+        "label": "Anzeigename"
+      },
+      "email": {
+        "label": "E-Mail"
+      },
+      "username": {
+        "label": "Benutzername"
+      },
+      "picture": {
+        "label": "Profilbild",
+        "upload": "Bild hochladen",
+        "remove": "Bild entfernen",
+        "hint": "Ihr Anmeldebild wird verwendet, bis Sie eins hochladen."
+      },
+      "player": {
+        "label": "Verknüpfter Spieler",
+        "none": "Nicht verlinkt"
+      },
+      "save": "Profil speichern",
+      "current-password": {
+        "label": "Aktuelles Passwort",
+        "placeholder": "Sie müssen Ihre E-Mail-Adresse ändern"
+      }
+    },
+    "password": {
+      "change-button": "Passwort ändern",
+      "title": "Passwort ändern",
+      "description": "Geben Sie Ihr aktuelles Passwort ein und wählen Sie ein neues.",
+      "current": {
+        "label": "Aktuelles Passwort"
+      },
+      "new": {
+        "label": "Neues Passwort"
+      },
+      "confirm": {
+        "label": "Neues Passwort bestätigen"
+      },
+      "min-length": "Das Passwort muss mindestens 8 Zeichen lang sein",
+      "mismatch": "Passwörter stimmen nicht überein",
+      "save": "Passwort ändern"
+    },
+    "users": {
+      "title": "Benutzerverwaltung",
+      "last-login": "Letzter Login",
+      "player-column": "Spieler",
+      "role": "Rolle",
+      "roles": {
+        "user": "Benutzer",
+        "reader": "Leser",
+        "admin": "Admin"
+      },
+      "player": {
+        "label": "Verknüpfter Spieler",
+        "none": "Nicht verlinkt",
+        "linked-to": "Verlinkt mit {{name}}"
+      },
+      "create-button": "Benutzer hinzufügen",
+      "create": {
+        "title": "Benutzer hinzufügen",
+        "username": {
+          "label": "Benutzername"
+        },
+        "email": {
+          "label": "E-Mail"
+        },
+        "password": {
+          "label": "Passwort"
+        },
+        "display-name": {
+          "label": "Anzeigename"
+        },
+        "player": {
+          "label": "Spieler",
+          "create": "Erstellen Sie einen neuen Player",
+          "link": "Verknüpfen eines bestehenden Players",
+          "none": "Kein Spieler"
+        },
+        "save": "Hinzufügen"
+      },
+      "edit": {
+        "title": "Benutzer bearbeiten"
+      },
+      "reset-password": {
+        "button": "Passwort zurücksetzen",
+        "title": "Zurücksetzen {{user}}s Passwort?",
+        "description": "Ihr aktuelles Passwort funktioniert nicht mehr."
+      },
+      "temp-password": {
+        "title": "Temporäres Passwort",
+        "description": "Passwort zurücksetzen für \"{{username}}\". Speichern Sie dieses Passwort – es wird nicht mehr angezeigt.",
+        "copy": "In die Zwischenablage kopieren",
+        "copied": "Kopiert"
+      },
+      "delete": {
+        "title": "Benutzer löschen",
+        "description": "Möchten Sie \"{{username}}}\" wirklich löschen? Das kann nicht rückgängig gemacht werden."
+      },
+      "never-logged-in": "Niemals",
+      "no-users": "Noch keine Benutzer",
+      "access": {
+        "button": "Zugang",
+        "title": "Anmeldezugriff",
+        "enabled": "Kann sich anmelden",
+        "disabled": "Deaktiviert",
+        "enable": "Aktivieren",
+        "disable": "Deaktivieren",
+        "disable-hint-sso": "Das Deaktivieren beendet jede Partie und blockiert die Anmeldung mit einem Passwort und mit Single Sign-On. Jemanden beim Identitätsanbieter zu entfernen, tut dies nicht für Sie.",
+        "disable-hint": "Das Deaktivieren beendet jede Partie und blockiert die Anmeldung.",
+        "sso-title": "Einzelzeichen",
+        "sso-none": "Es ist kein Identitätsanbieterkonto verknüpft.",
+        "sso-linked": "Thema {{subject}} · verknüpft auf {{date}}",
+        "unlink": "Verknüpfung aufheben",
+        "unlink-confirm": "Dieses Identity-Provider-Konto kann sich nicht mehr als „{{username}}“ anmelden, bis es wieder verknüpft ist.",
+        "role-managed": "Die Rolle folgt den Gruppen des Identitätsanbieters bei jedem Anmelden.",
+        "role-local": "Die Rolle wurde hier festgelegt und der Identitätsanbieter ändert sie nicht.",
+        "manage-role": "Lassen Sie den Identitätsanbieter die Rolle verwalten",
+        "disabled-badge": "Deaktiviert",
+        "sso-badge": "SSO",
+        "disable-confirm": {
+          "title": "Deaktivieren {{username}}?",
+          "description": "Sie sind auf jedem Gerät abgemeldet und können sich erst anmelden, wenn Sie sie aktivieren."
+        }
+      },
+      "actions": "Aktionen für {{username}}"
+    },
+    "notifications": {
+      "profile-updated": "Profil gespeichert",
+      "profile-update-failed": "Profil konnte nicht aktualisiert werden",
+      "password-changed": "Passwort geändert",
+      "password-change-failed": "Passwort konnte nicht geändert werden. Prüfe dein aktuelles Passwort.",
+      "user-created": "Benutzer erstellt",
+      "user-create-failed": "Fehler beim Erstellen des Benutzers",
+      "user-deleted": "Benutzer gelöscht",
+      "user-delete-failed": "Fehler beim Löschen des Benutzers",
+      "user-updated": "Benutzer gespeichert",
+      "user-update-failed": "Benutzerkonto konnte nicht aktualisiert werden",
+      "password-reset-failed": "Passwort konnte nicht zurückgesetzt werden",
+      "user-disable-failed": "Der Benutzer konnte nicht deaktiviert werden",
+      "user-enable-failed": "Benutzerkonto konnte nicht aktiviert werden",
+      "external-login-unlink-failed": "Verknüpfung mit dem Identitätsanbieter konnte nicht aufgehoben werden",
+      "role-manage-failed": "Die Rolle konnte nicht an den Identitätsanbieter übergeben werden",
+      "picture-updated": "Profilbild gespeichert",
+      "picture-removed": "Profilbild entfernt",
+      "picture-update-failed": "Das Profilbild konnte nicht gespeichert werden"
+    },
+    "external-logins": {
+      "title": "Einzelzeichen",
+      "description": "Melden Sie sich bei Ihrem Identitätsanbieter anstelle eines Passworts an.",
+      "none": "Noch kein Identitätsanbieter-Konto verlinkt.",
+      "linked-on": "verknüpft auf {{date}}",
+      "link": "Mit {{provider}} verknüpfen",
+      "unlink": "Verknüpfung aufheben",
+      "notifications": {
+        "unlinked": "Identity Provider-Konto nicht verknüpft",
+        "unlink-failed": "Das Identity Provider-Konto konnte nicht verknüpft werden.",
+        "link-failed": "Der Link konnte nicht gestartet werden."
+      },
+      "unlink-confirm": "Sie können sich nicht mehr bei diesem Anbieter anmelden, bis Sie ihn erneut verlinken.",
+      "unlink-title": "Verknüpfung mit {{provider}} aufheben?"
+    }
+  },
+  "env-override": "Gelegt durch die Umgebungsvariable {{variable}}. Ändern Sie es dort, um diese Einstellung zu aktualisieren.",
+  "sso": {
+    "title": "Identitätsanbieter",
+    "description": {
+      "empty": "Lassen Sie die Leute über Ihren Identitätsanbieter (Keycloak, Authentik, Authelia, Zitadel, Entra ID, ...) anmelden. Registrieren Sie dort zuerst einen Kunden (öffentlich oder vertraulich mit einem Kundengeheimnis) und geben Sie dann die folgenden Details ein.",
+      "configured": "Der Provider {{name}} ist konfiguriert. Änderungen gelten für die nächste Anmeldung.",
+      "inactive": "Provider {{name}} ist konfiguriert, aber inaktiv: er benötigt eine öffentliche https-URL."
+    },
+    "https-required": "Single Sign-on erfordert HTTPS. Setzen Sie BoardGameTracker hinter einen umgekehrten Proxy mit TLS und legen Sie eine https öffentliche URL fest.",
+    "fields": {
+      "display-name": {
+        "label": "Knopfetikett",
+        "placeholder": "Firmenanmeldung"
+      },
+      "authority": {
+        "label": "Autorität (Emittenten-URL)",
+        "placeholder": "https://sso.example.com/realms/games",
+        "relink-warning": "Das Ändern der Adresse verbindet jedes Konto, das mit diesem Anbieter verknüpft ist. Benutzer melden sich dann mit ihrem Passwort an und verknüpfen es erneut von ihrem Profil aus; Benutzer ohne Passwort benötigen zuerst eins."
+      },
+      "client-id": {
+        "label": "Kunden-ID"
+      },
+      "client-secret": {
+        "label": "Kundengeheimnis (optional)",
+        "placeholder": "Für einen öffentlichen Kunden leer lassen",
+        "unchanged": "Gespeichert — leer lassen, um es zu behalten"
+      },
+      "scopes": {
+        "label": "Scopes"
+      },
+      "username-claim": {
+        "label": "Benutzernamensanspruch"
+      },
+      "email-claim": {
+        "label": "E-Mail-Anspruch"
+      },
+      "display-name-claim": {
+        "label": "Namensanspruch anzeigen"
+      },
+      "picture-claim": {
+        "label": "Avatar-Behauptung",
+        "hint": "Das Bild in dieser Behauptung wird zum Avatar von Nutzern, die noch nicht ihre eigenen hochgeladen haben. Ihr Identitätsanbieter muss einen Bildanspruch in die Token- oder Benutzerinformationen aufnehmen."
+      },
+      "roles-claim": {
+        "label": "Gruppen/Rollenanspruch"
+      },
+      "admin-group": {
+        "label": "Admin-Gruppenwert"
+      },
+      "auto-provision": {
+        "label": "Erstellen von Konten bei der ersten Anmeldung",
+        "description": "Neue Personen erhalten automatisch ein Konto mit der Standardrolle. Wenn Sie ausgeschaltet sind, können sich nur verknüpfte Konten anmelden."
+      },
+      "enabled": {
+        "label": "Aktiviert",
+        "description": "Zeigen Sie die Anmeldetaste auf der Anmeldeseite an."
+      },
+      "default-role": {
+        "label": "Standardrolle"
+      },
+      "role-sync": "Mit einem Gruppenanspruch und einem Administratorgruppensatz erhalten Konten, die über den Anbieter erstellt wurden, Admin, wenn sie sich in dieser Gruppe befinden, und die Standardrolle, ansonsten bei jeder Anmeldung. Der letzte Admin wird nie degradiert.",
+      "role-sync-defaults": "Ein leerer Gruppenanspruch oder eine Admin-Gruppe fällt auf die Standardeinstellung ({{claim}} und {{group}}) zurück, sodass die Rollensynchronisierung anhält.",
+      "default-value": "Standard: {{value}}"
+    },
+    "discovery": {
+      "button": "Test Entdeckung",
+      "testing": "Testen …",
+      "ok": "Der Anbieter antwortete und sein Emittent stimmt mit der Autorität überein.",
+      "issuer-mismatch": "Der Anbieter antwortete, berichtet jedoch über den Herausgeber {{issuer}}. Verwenden Sie diesen Wert als Autorität.",
+      "failed": "Der Anbieter konnte nicht erreicht werden oder gab kein Discovery-Dokument zurück.",
+      "authorization": "Autorisierung",
+      "token": "Token",
+      "userinfo": "Benutzerinfo",
+      "end-session": "Abmeldung",
+      "none": "nicht angeboten",
+      "signing": "Signieren von Algorithmen",
+      "signing-unsupported": "Der Anbieter unterschreibt nur Token mit {{algorithms}}, die BoardGameTracker nicht akzeptiert. Konfigurieren Sie einen RS256- oder ES256-Signaturschlüssel für diesen Kunden bei Ihrem Identitätsanbieter.",
+      "certificate-expired": "Das Signierzertifikat des Anbieters ist auf {{date}} abgelaufen. Die Anmeldung funktioniert immer noch, erneuert aber das Signierzertifikat bei Ihrem Identitätsanbieter."
+    },
+    "setup": {
+      "title": "Registrieren Sie sich beim Anbieter",
+      "description": "Erlauben Sie diese Weiterleitungs-URIs auf dem Client, den Sie bei Ihrem Identitätsanbieter erstellt haben.",
+      "public-url-warning": "Es wird keine öffentliche URL konfiguriert, so dass die URIs der Weiterleitung aus der aktuellen Anforderung ({{url}}) abgeleitet werden. Legen Sie die öffentliche URL unter Allgemein fest, wenn dies nicht die Adresse ist, die die Benutzer verwenden.",
+      "redirect-uri": "Anmelde-Weiterleitung URI",
+      "link-redirect-uri": "URI für Account-Linking-Weiterleitung",
+      "copy": "Kopieren",
+      "post-logout-redirect-uri": "Post-Logout-Weiterleitung URI",
+      "https-pending": "Verfügbar, sobald die öffentliche URL https verwendet."
+    },
+    "validation": {
+      "display-name": "Es ist ein Button-Etikett erforderlich",
+      "display-name-length": "Verwenden Sie höchstens 200 Zeichen",
+      "authority": "Geben Sie die https-URL des Anbieters ein",
+      "client-id": "Die Client-ID ist erforderlich",
+      "scopes": "Zumindest der Openid-Bereich ist erforderlich"
+    },
+    "create": "Anbieter erstellen",
+    "save": "Anbieter speichern",
+    "delete": "Anbieter entfernen",
+    "delete-description": "Das Entfernen des Anbieters hebt auch jedes Identitätsanbieterkonto auf. Menschen behalten ihr lokales Passwort, wenn sie eins haben.",
+    "notifications": {
+      "saved": "Anbieter gespeichert",
+      "save-failed": "Identitätsanbieter konnte nicht gespeichert werden",
+      "deleted": "Anbieter entfernt",
+      "delete-failed": "Der Anbieter konnte nicht entfernt werden"
+    },
+    "https-required-locked": "Single Sign-on erfordert HTTPS. Setzen Sie BoardGameTracker hinter einen umgekehrten Proxy mit TLS und legen Sie eine https öffentliche URL fest. Bis dahin können Sie den Anbieter nur ausschalten."
+  },
+  "changedetection": {
+    "title": "changedetection.io",
+    "description": "Zeigt Live-Preis und Aktien für Spiele, die eine Watch-ID haben.",
+    "base-url": {
+      "label": "Basis-URL",
+      "placeholder": "https://changes.example.com",
+      "invalid": "Geben Sie eine gültige http(s) URL ein"
+    },
+    "api-key": {
+      "label": "API-Schlüssel",
+      "placeholder": "Geben Sie Ihren changetection.io API-Schlüssel ein",
+      "clear": "API-Schlüssel entfernen",
+      "clear-hint": "Speichern Sie die Einstellungen, um die Entfernung anzuwenden."
+    },
+    "help-description": "Suchen Sie den API-Schlüssel unter Einstellungen in Ihrer changetection.io-Instanz."
+  },
+  "integrations": {
+    "name": {
+      "bgg": "VorstandGameGeek",
+      "changeDetection": "changedetection.io"
+    },
+    "status": {
+      "ok": "Verbunden",
+      "unauthorized": "Abgelehnt",
+      "unreachable": "Unerreichbar",
+      "rateLimited": "Preisbegrenzt",
+      "notConfigured": "Nicht konfiguriert"
+    },
+    "checked-at": "geprüft {{time}}",
+    "checking": "Überprüfen …",
+    "test": "Testanschluss",
+    "testing": "Testen …",
+    "test-failed": "Der Verbindungstest konnte nicht durchgeführt werden",
+    "save-failed": "Die Einstellungen wurden gespeichert, aber {{name}} ist nicht verbunden",
+    "reason": {
+      "ok": "Die Verbindung funktioniert",
+      "not-configured": "Noch kein API-Schlüssel gespeichert",
+      "unauthorized": "Der API-Schlüssel wurde abgelehnt",
+      "unreachable": "Der Service war nicht zu erreichen",
+      "timeout": "Der Dienst antwortete nicht innerhalb von 10 Sekunden",
+      "rate-limited": "Zu viele Anfragen, versuchen Sie es in wenigen Minuten erneut",
+      "misconfigured": "Die Basis-URL oder der API-Schlüssel ist nicht gültig",
+      "unexpected-response": "Der Dienst sendete eine unerwartete Antwort"
+    },
+    "test-hint": "Speichern Sie einen API-Schlüssel, um die Verbindung zu testen",
+    "test-hint-change-detection": "Speichern Sie die Basis-URL und einen API-Schlüssel, um die Verbindung zu testen"
+  }
+}

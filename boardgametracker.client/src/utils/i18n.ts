@@ -34,18 +34,13 @@ const namespaces = [
 	"auth",
 ] as const;
 
-let translationFilePath = "/locales/{{lng}}/{{ns}}.json";
-if (import.meta.env.DEV) {
-	translationFilePath = "/locales/base/{{ns}}.json";
-}
-
 void i18n
 	.use(Backend)
 	.use(LanguageDetector)
 	.use(initReactI18next)
 	.init({
 		debug: false,
-		supportedLngs: ["en-US", "nl-NL", "nl-BE", "es-ES"],
+		supportedLngs: ["en-US", "nl-NL", "nl-BE", "es-ES", "de-DE"],
 		fallbackLng: "en-US",
 		ns: [...namespaces],
 		defaultNS: "common",
@@ -53,7 +48,10 @@ void i18n
 			escapeValue: false,
 		},
 		backend: {
-			loadPath: translationFilePath,
+			loadPath: (languages: readonly string[]) =>
+				import.meta.env.DEV && languages[0] !== "de-DE"
+					? "/locales/base/{{ns}}.json"
+					: "/locales/{{lng}}/{{ns}}.json",
 		},
 		react: {
 			useSuspense: true,
