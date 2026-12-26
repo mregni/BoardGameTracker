@@ -2606,7 +2606,13 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["IntegrationTestDto"];
+                    "text/json": components["schemas"]["IntegrationTestDto"];
+                    "application/*+json": components["schemas"]["IntegrationTestDto"];
+                };
+            };
             responses: {
                 /** @description OK */
                 200: {
@@ -6377,6 +6383,10 @@ export interface components {
             /** Format: date-time */
             checkedAt: string;
             messageKey: string;
+        };
+        IntegrationTestDto: {
+            baseUrl: string | null;
+            apiKey: string | null;
         };
         Language: {
             /** Format: int32 */
