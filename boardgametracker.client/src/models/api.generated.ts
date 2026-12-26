@@ -1321,6 +1321,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/game/import/csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "multipart/form-data": {
+                        /** Format: binary */
+                        File: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CsvImportResult"];
+                        "application/json": components["schemas"]["CsvImportResult"];
+                        "text/json": components["schemas"]["CsvImportResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/game/{id}/price": {
         parameters: {
             query?: never;
@@ -1608,7 +1652,37 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                    expansionId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["UpdateExpansionCommand"];
+                    "text/json": components["schemas"]["UpdateExpansionCommand"];
+                    "application/*+json": components["schemas"]["UpdateExpansionCommand"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ExpansionDto"];
+                        "application/json": components["schemas"]["ExpansionDto"];
+                        "text/json": components["schemas"]["ExpansionDto"];
+                    };
+                };
+            };
+        };
         post?: never;
         delete: {
             parameters: {
@@ -4795,6 +4869,296 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/storage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StorageLocationDto"][];
+                        "application/json": components["schemas"]["StorageLocationDto"][];
+                        "text/json": components["schemas"]["StorageLocationDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["CreateStorageLocationCommand"];
+                    "text/json": components["schemas"]["CreateStorageLocationCommand"];
+                    "application/*+json": components["schemas"]["CreateStorageLocationCommand"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StorageLocationDto"];
+                        "application/json": components["schemas"]["StorageLocationDto"];
+                        "text/json": components["schemas"]["StorageLocationDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/storage/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["UpdateStorageLocationCommand"];
+                    "text/json": components["schemas"]["UpdateStorageLocationCommand"];
+                    "application/*+json": components["schemas"]["UpdateStorageLocationCommand"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StorageLocationDto"];
+                        "application/json": components["schemas"]["StorageLocationDto"];
+                        "text/json": components["schemas"]["StorageLocationDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/storage/{id}/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["MoveStorageLocationCommand"];
+                    "text/json": components["schemas"]["MoveStorageLocationCommand"];
+                    "application/*+json": components["schemas"]["MoveStorageLocationCommand"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StorageLocationDto"];
+                        "application/json": components["schemas"]["StorageLocationDto"];
+                        "text/json": components["schemas"]["StorageLocationDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/storage/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["AssignStorageCommand"];
+                    "text/json": components["schemas"]["AssignStorageCommand"];
+                    "application/*+json": components["schemas"]["AssignStorageCommand"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/storage/arrange": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ArrangeStorageCommand"];
+                    "text/json": components["schemas"]["ArrangeStorageCommand"];
+                    "application/*+json": components["schemas"]["ArrangeStorageCommand"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/storage/orientation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["UpdateBoxOrientationCommand"];
+                    "text/json": components["schemas"]["UpdateBoxOrientationCommand"];
+                    "application/*+json": components["schemas"]["UpdateBoxOrientationCommand"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/update/check": {
         parameters: {
             query?: never;
@@ -5204,10 +5568,22 @@ export interface components {
             /** Format: int32 */
             playerId: number | null;
         };
+        ArrangeStorageCommand: {
+            /** Format: int32 */
+            storageLocationId?: number;
+            items: components["schemas"]["StorageItemReference"][];
+        };
         AskRagCommand: {
             question: string;
             /** Format: int32 */
             manualId?: number | null;
+        };
+        AssignStorageCommand: {
+            items: components["schemas"]["StorageItemReference"][];
+            /** Format: int32 */
+            locationId?: number | null;
+            /** Format: int32 */
+            storageLocationId?: number | null;
         };
         AuthStatusResponse: {
             authEnabled: boolean;
@@ -5243,6 +5619,11 @@ export interface components {
             state: components["schemas"]["GameState"];
             /** Format: date-time */
             lastModified: string;
+            /** Format: double */
+            price: number | null;
+            /** Format: int32 */
+            baseGameBggId: number | null;
+            baseGameTitle: string | null;
         };
         BggSearch: {
             /** Format: int32 */
@@ -5255,6 +5636,8 @@ export interface components {
             hasScoring: boolean;
             shopUrl: string | null;
         };
+        /** @enum {string} */
+        BoxOrientation: "front" | "side" | "flat";
         ChangeDetectionConfigStatusDto: {
             isConfigured: boolean;
             source: string;
@@ -5488,8 +5871,32 @@ export interface components {
             playerSessions?: components["schemas"]["CreatePlayerSessionCommand"][];
             expansionIds?: number[];
         };
+        CreateStorageLocationCommand: {
+            name: string;
+            /** Format: int32 */
+            locationId?: number;
+            /** Format: int32 */
+            parentId?: number | null;
+            layout?: components["schemas"]["StorageLayout"];
+            /** Format: int32 */
+            rows?: number | null;
+            /** Format: int32 */
+            columns?: number | null;
+        };
         CreateWatchCommand: {
             url: string;
+        };
+        CsvImportResult: {
+            games: components["schemas"]["BggImportGame"][];
+            rejected: components["schemas"]["CsvRejectedRow"][];
+        };
+        CsvRejectedRow: {
+            /** Format: int32 */
+            line: number;
+            title: string;
+            /** Format: int32 */
+            bggId: number | null;
+            reason: string;
         };
         DashboardGameDto: {
             /** Format: int32 */
@@ -5547,6 +5954,8 @@ export interface components {
             totalPlayedTime: number;
             /** Format: double */
             totalCollectionValue: number | null;
+            /** Format: double */
+            expansionCollectionValue: number | null;
             /** Format: int32 */
             pricedGameCount: number;
             /** Format: int32 */
@@ -5610,6 +6019,21 @@ export interface components {
             bggId: number | null;
             /** Format: int32 */
             gameId: number | null;
+            image: string | null;
+            state: components["schemas"]["GameState"];
+            /** Format: double */
+            buyingPrice: number | null;
+            /** Format: double */
+            soldPrice: number | null;
+            /** Format: date-time */
+            additionDate: string | null;
+            /** Format: int32 */
+            storedAtLocationId: number | null;
+            /** Format: int32 */
+            storageLocationId: number | null;
+            /** Format: int32 */
+            storagePosition: number;
+            boxOrientation: components["schemas"]["BoxOrientation"];
         };
         ExternalLoginDto: {
             /** Format: int32 */
@@ -5684,6 +6108,13 @@ export interface components {
             soldPrice: number | null;
             /** Format: date-time */
             additionDate: string | null;
+            /** Format: int32 */
+            storedAtLocationId: number | null;
+            /** Format: int32 */
+            storageLocationId: number | null;
+            /** Format: int32 */
+            storagePosition: number;
+            boxOrientation: components["schemas"]["BoxOrientation"];
             /** Format: int32 */
             playCount: number;
             /** Format: date-time */
@@ -5918,6 +6349,8 @@ export interface components {
             price?: number | null;
             /** Format: date-time */
             addedDate?: string;
+            /** Format: int32 */
+            baseGameBggId?: number | null;
         };
         Int32CompareRow: {
             /** Format: int32 */
@@ -6029,6 +6462,8 @@ export interface components {
             playCount: number;
             /** Format: int32 */
             gameNightCount: number;
+            /** Format: int32 */
+            storedCount: number;
             /** Format: date-time */
             lastPlayed: string | null;
         };
@@ -6097,6 +6532,12 @@ export interface components {
             image: string;
             /** Format: int32 */
             totalWins: number;
+        };
+        MoveStorageLocationCommand: {
+            /** Format: int32 */
+            locationId: number;
+            /** Format: int32 */
+            parentId: number | null;
         };
         NightAttendanceDto: {
             /** Format: int32 */
@@ -6542,6 +6983,33 @@ export interface components {
             gameId: number;
             playerIds: number[];
         };
+        StorageItemReference: {
+            type: components["schemas"]["StorageItemType"];
+            /** Format: int32 */
+            id: number;
+        };
+        /** @enum {string} */
+        StorageItemType: "game" | "expansion";
+        /** @enum {string} */
+        StorageLayout: "free" | "shelves" | "grid" | "slot";
+        StorageLocationDto: {
+            /** Format: int32 */
+            id: number;
+            name: string | null;
+            /** Format: int32 */
+            locationId: number;
+            /** Format: int32 */
+            parentId: number | null;
+            layout: components["schemas"]["StorageLayout"];
+            /** Format: int32 */
+            rows: number | null;
+            /** Format: int32 */
+            columns: number | null;
+            /** Format: int32 */
+            row: number | null;
+            /** Format: int32 */
+            column: number | null;
+        };
         TestOidcDiscoveryRequest: {
             authority: string;
         };
@@ -6587,6 +7055,19 @@ export interface components {
         };
         UpdateAttendanceCommand: {
             presentPlayerIds: number[];
+        };
+        UpdateBoxOrientationCommand: {
+            item: components["schemas"]["StorageItemReference"];
+            orientation?: components["schemas"]["BoxOrientation"];
+        };
+        UpdateExpansionCommand: {
+            state: components["schemas"]["GameState"];
+            /** Format: double */
+            buyingPrice: number | null;
+            /** Format: double */
+            soldPrice: number | null;
+            /** Format: date-time */
+            additionDate: string | null;
         };
         UpdateGameCommand: {
             title: string;
@@ -6737,6 +7218,13 @@ export interface components {
             /** Format: date-time */
             lastChecked: string | null;
             errorMessage: string | null;
+        };
+        UpdateStorageLocationCommand: {
+            name: string | null;
+            /** Format: int32 */
+            rows: number | null;
+            /** Format: int32 */
+            columns: number | null;
         };
         UpdateUserRoleRequest: {
             role: string;

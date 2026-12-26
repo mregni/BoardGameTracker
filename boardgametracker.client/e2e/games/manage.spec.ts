@@ -5,6 +5,7 @@ import { removeCreatedData } from "../support/gameNights";
 import { openGames, pick } from "../support/gamesPage";
 import {
 	coopGame,
+	expansions,
 	expected,
 	games,
 	linkedPlayer,
@@ -78,7 +79,7 @@ test("adds an expansion by name and removes it", async ({ page }) => {
 	await dialog.getByRole("textbox", { name: "Expansion name" }).fill(title);
 	await dialog.getByRole("button", { name: "Add" }).click();
 
-	await expect(dialog.getByText(title)).toBeVisible();
+	await expect(dialog.getByText(title, { exact: true })).toBeVisible();
 	await expect(dialog.getByText("Added manually")).toBeVisible();
 	await expect(dialog.getByRole("heading", { name: "Expansions (1)" })).toBeVisible();
 
@@ -111,7 +112,9 @@ test("uploads, downloads and deletes a manual", async ({ page }) => {
 });
 
 test("changes the price inline in the table and updates the total", async ({ page }) => {
-	const game = games.find((x) => x.state === "owned" && x.buyingPrice !== null) ?? games[0];
+	const collections = new Set(expansions.map((expansion) => expansion.game));
+	const game =
+		games.find((x) => x.state === "owned" && x.buyingPrice !== null && !collections.has(x.title)) ?? games[0];
 	const raised = (game.buyingPrice ?? 0) + 10;
 	const total = (value: number) => `Total price (owned): €${value.toLocaleString("en-US")}`;
 	await openGames(page);

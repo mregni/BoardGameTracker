@@ -1,35 +1,56 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import type { ColumnDef, RowData } from "@tanstack/react-table";
+import { cx } from "class-variance-authority";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Refresh from "@/assets/icons/refresh.svg?react";
-import SquareOutIcon from "@/assets/icons/square-out.svg?react";
-import { BgtAvatar } from "@/components/BgtAvatar/BgtAvatar";
 import BgtButton from "@/components/BgtButton/BgtButton";
+import { StoragePicker } from "@/components/BgtStorage/StoragePicker";
 import { BgtDataTable } from "@/components/BgtTable/BgtDataTable";
 import { useDurationRange } from "@/hooks/useDurationRange";
 import { usePermissions } from "@/hooks/usePermissions";
+import { useStorageActions, useStorageData } from "@/hooks/useStorage";
 import { useTimeouts } from "@/hooks/useTimeouts";
-import { type Game, type GamePrice, GameState, QUERY_KEYS } from "@/models";
+import { type Game, type GamePrice, GameState, QUERY_KEYS, StorageItemType } from "@/models";
 import { getTrackedPricesCall } from "@/services/gameService";
 import { toDisplay } from "@/utils/dateUtils";
 import { getItemStateTranslationKey } from "@/utils/ItemStateUtils";
 import { COMMON_LANGUAGE_CODES, getLanguageName, LANGUAGE_INDEPENDENT, LANGUAGE_NONE } from "@/utils/languageUtils";
-import { formatDecimal, formatPrice, formatPriceOrEmpty } from "@/utils/numberUtils";
+import { formatPrice } from "@/utils/numberUtils";
 import { formatRange as formatValueRange } from "@/utils/rangeUtils";
-import { SafeHttpUrl } from "@/utils/stringUtils";
+import { allPlaces, canStore, placeKey, placeLabel, placeNames, type StoragePlace } from "@/utils/storage";
+import { useInlineExpansionUpdate } from "../-hooks/useInlineExpansionUpdate";
 import { useInlineGameUpdate } from "../-hooks/useInlineGameUpdate";
 import { ownedPriceStats } from "../-utils/gamesSearch";
-import { EditableNumberCell } from "./EditableNumberCell";
-import { EditableSelectCell } from "./EditableSelectCell";
-import { GameTableCards, type GameTableColumn } from "./GameTableCards";
-import { LivePrice, withStateChange } from "./LivePrice";
-import { TrackedPriceIcon } from "./TrackedPriceIcon";
+import {
+	AdditionDateCell,
+	BggIdCell,
+	BuyingPriceCell,
+	CurrentPriceCell,
+	type GameRow,
+	GamesTableContext,
+	LanguageCell,
+	NO_PLACE,
+	PlayersCell,
+	PlayTimeCell,
+	RatingCell,
+	SelectAllHeader,
+	SelectCell,
+	ShopUrlCell,
+	StateCell,
+	StorageCell,
+	TitleCell,
+	WeightCell,
+} from "./GamesTableCells";
+import { expansionEditKey, GameTableCards, type GameTableColumn } from "./GameTableCards";
 
 declare module "@tanstack/react-table" {
 	interface TableMeta<TData extends RowData> {
 		isEditing?: (id: number, column: GameTableColumn) => boolean;
+		isSelected?: (id: number) => boolean;
+		allSelected?: boolean;
+		isStored?: (id: number) => boolean;
+		storedDone?: (id: number) => void;
 	}
 }
 
@@ -38,8 +59,15 @@ interface EditingCell {
 	column: GameTableColumn;
 }
 
+const rowKindClassName: Partial<Record<GameRow["kind"], string>> = {
+	base: "bg-card-black/70 [&>td]:py-2",
+	expansion: "bg-card-black/70 [&>td]:py-2",
+	collection: "[&>td]:border-b-transparent",
+};
+
 interface Props {
 	games: Game[];
+	dimmed?: Map<number, number[]>;
 	priceMap: Map<number, GamePrice>;
 	showLivePrices: boolean;
 	inStock: boolean;
@@ -50,18 +78,32 @@ interface Props {
 }
 
 export const GamesTableView = (props: Props) => {
-	const { games, priceMap, showLivePrices, inStock, onInStockChange, currency, uiLanguage, dateFormat } = props;
+	const { games, dimmed, priceMap, showLivePrices, inStock, onInStockChange, currency, uiLanguage, dateFormat } = props;
 	const { t, i18n } = useTranslation(["games", "game", "common"]);
 	const { canWrite } = usePermissions();
 	const { updateGame } = useInlineGameUpdate();
+	const { updateExpansion } = useInlineExpansionUpdate();
+	const { nodes, locations } = useStorageData();
+	const { assignStorage } = useStorageActions();
+	const [selected, setSelected] = useState<Set<number>>(new Set());
+	const [stored, setStored] = useState<Set<number>>(new Set());
 	const [editingCell, setEditingCell] = useState<EditingCell | null>(null);
+	const [openGames, setOpenGames] = useState<Set<number>>(new Set());
 	const stopEdit = useCallback(() => setEditingCell(null), []);
 	const startEdit = useCallback((gameId: number, column: GameTableColumn) => setEditingCell({ gameId, column }), []);
 	const isEditing = useCallback(
 		(gameId: number, column: EditingCell["column"]) => editingCell?.gameId === gameId && editingCell.column === column,
 		[editingCell],
 	);
-	const tableMeta = useMemo(() => ({ isEditing }), [isEditing]);
+	const toggleGame = useCallback(
+		(gameId: number) =>
+			setOpenGames((previous) => {
+				const next = new Set(previous);
+				if (!next.delete(gameId)) next.add(gameId);
+				return next;
+			}),
+		[],
+	);
 
 	const queryClient = useQueryClient();
 	const schedule = useTimeouts();
@@ -88,8 +130,106 @@ export const GamesTableView = (props: Props) => {
 		[durationRange],
 	);
 
-	const ownedPrices = useMemo(() => ownedPriceStats(games), [games]);
+	const ownedPrices = useMemo(() => ownedPriceStats(games.filter((game) => !dimmed?.has(game.id))), [games, dimmed]);
+	const selectable = useMemo(
+		() => games.filter((game) => canStore(game.state) && !dimmed?.has(game.id)).map((game) => game.id),
+		[games, dimmed],
+	);
+	const selectedIds = useMemo(() => selectable.filter((id) => selected.has(id)), [selectable, selected]);
+	const tableMeta = useMemo(
+		() => ({
+			isEditing,
+			isSelected: (id: number) => selected.has(id) && selectable.includes(id),
+			allSelected: selectable.length > 0 && selectedIds.length === selectable.length,
+			isStored: (id: number) => stored.has(id),
+			storedDone: (id: number) =>
+				setStored((previous) => {
+					const next = new Set(previous);
+					next.delete(id);
+					return next;
+				}),
+		}),
+		[isEditing, selected, selectable, selectedIds, stored],
+	);
+	const toggleSelected = useCallback(
+		(gameId: number) =>
+			setSelected((previous) => {
+				const next = new Set(previous);
+				if (!next.delete(gameId)) next.add(gameId);
+				return next;
+			}),
+		[],
+	);
+
+	const placeItems = useMemo(
+		() =>
+			allPlaces(nodes, locations).map((place) => ({
+				value: placeKey(place),
+				label:
+					place.storageLocationId === null
+						? t("storage:place.somewhere-in", { name: placeLabel(place, nodes, locations, t) })
+						: placeLabel(place, nodes, locations, t),
+			})),
+		[nodes, locations, t],
+	);
+	const shortPlace = useCallback(
+		(place: StoragePlace) => placeNames(place, nodes, locations, t).slice(-2).join(" › "),
+		[nodes, locations, t],
+	);
+	const gamePlaceItems = useMemo(
+		() => [{ value: NO_PLACE, label: t("storage:place.none") }, ...placeItems],
+		[placeItems, t],
+	);
+	const expansionPlaceItems = useMemo(
+		() => [{ value: NO_PLACE, label: t("storage:place.in-base-box") }, ...placeItems],
+		[placeItems, t],
+	);
+	const store = useCallback(
+		(type: StorageItemType, ids: number[], place: StoragePlace | null) =>
+			assignStorage({
+				items: ids.map((id) => ({ type, id })),
+				locationId: place?.locationId ?? null,
+				storageLocationId: place?.storageLocationId ?? null,
+			}).then(
+				() => setStored(new Set(type === StorageItemType.Expansion ? ids.map(expansionEditKey) : ids)),
+				() => undefined,
+			),
+		[assignStorage],
+	);
 	const hasPrices = ownedPrices.pricedCount > 0;
+
+	const rows = useMemo(
+		() =>
+			games.flatMap((game): GameRow[] => {
+				const only = dimmed?.get(game.id);
+				if (only) {
+					const shown = game.expansions.filter((expansion) => only.includes(expansion.id));
+					return [
+						{ kind: "collection", game },
+						...shown.map((expansion, index) => ({
+							kind: "expansion" as const,
+							game,
+							expansion,
+							last: index === shown.length - 1,
+						})),
+					];
+				}
+				if (game.expansions.length === 0 || !openGames.has(game.id)) {
+					return [{ kind: "game", game }];
+				}
+				return [
+					{ kind: "collection", game },
+					{ kind: "base", game },
+					...game.expansions.map((expansion, index) => ({
+						kind: "expansion" as const,
+						game,
+						expansion,
+						last: index === game.expansions.length - 1,
+					})),
+				];
+			}),
+		[games, openGames, dimmed],
+	);
 
 	const stateEditItems = useMemo(
 		() => Object.values(GameState).map((value) => ({ value, label: t(getItemStateTranslationKey(value, false)) })),
@@ -104,196 +244,180 @@ export const GamesTableView = (props: Props) => {
 		[t, i18n.language],
 	);
 
-	const columns: ColumnDef<Game>[] = useMemo(
+	const formatDate = useCallback(
+		(date: Date | null) => (date && dateFormat ? toDisplay(date, dateFormat, uiLanguage ?? "en-US") : "-"),
+		[dateFormat, uiLanguage],
+	);
+
+	const tableContext = useMemo(
+		() => ({
+			canWrite,
+			priceMap,
+			dimmed,
+			openGames,
+			selectable,
+			currency,
+			uiLanguage,
+			setSelected,
+			toggleSelected,
+			toggleGame,
+			startEdit,
+			stopEdit,
+			updateGame,
+			updateExpansion,
+			store,
+			shortPlace,
+			formatRange,
+			formatDuration,
+			formatDate,
+			stateEditItems,
+			languageEditItems,
+			gamePlaceItems,
+			expansionPlaceItems,
+		}),
+		[
+			canWrite,
+			priceMap,
+			dimmed,
+			openGames,
+			selectable,
+			currency,
+			uiLanguage,
+			toggleSelected,
+			toggleGame,
+			startEdit,
+			stopEdit,
+			updateGame,
+			updateExpansion,
+			store,
+			shortPlace,
+			formatRange,
+			formatDuration,
+			formatDate,
+			stateEditItems,
+			languageEditItems,
+			gamePlaceItems,
+			expansionPlaceItems,
+		],
+	);
+
+	const columns: ColumnDef<GameRow>[] = useMemo(
 		() => [
+			...(canWrite
+				? [
+						{
+							id: "select",
+							header: SelectAllHeader,
+							enableSorting: false,
+							cell: SelectCell,
+						},
+					]
+				: []),
 			{
-				accessorKey: "title",
+				id: "title",
 				header: t("games:columns.title"),
 				enableSorting: false,
-				cell: ({ row }) => {
-					const livePrice = priceMap.get(row.original.id);
-					return (
-						<Link
-							to="/games/$gameId"
-							params={{ gameId: row.original.id }}
-							className="flex items-center gap-2 underline-offset-2 hover:text-primary-text hover:underline"
-						>
-							<BgtAvatar image={row.original.image} title={row.original.title} size="small" />
-							<span>{row.original.title}</span>
-							{row.original.changeDetectionWatchId && <TrackedPriceIcon livePrice={livePrice} />}
-						</Link>
-					);
-				},
+				cell: TitleCell,
 			},
 			{
 				id: "players",
-				accessorFn: (game) => game.minPlayers ?? game.maxPlayers ?? 0,
 				header: t("games:columns.players"),
-				cell: ({ row }) => formatRange(row.original.minPlayers, row.original.maxPlayers),
+				cell: PlayersCell,
 				meta: { hideOnMobile: true },
 			},
 			{
 				id: "play-time",
-				accessorFn: (game) => game.minPlayTime ?? game.maxPlayTime ?? 0,
 				header: t("games:columns.play-time"),
-				cell: ({ row }) => formatDuration(row.original.minPlayTime, row.original.maxPlayTime),
+				cell: PlayTimeCell,
 				meta: { hideOnMobile: true },
 			},
 			{
-				accessorKey: "weight",
+				id: "weight",
 				header: t("games:columns.weight"),
-				cell: ({ row }) =>
-					row.original.weight != null && row.original.weight > 0 ? formatDecimal(row.original.weight, uiLanguage) : "-",
+				cell: WeightCell,
 				meta: { hideOnMobile: true },
 			},
 			{
-				accessorKey: "rating",
+				id: "rating",
 				header: t("games:columns.rating"),
-				cell: ({ row }) => formatDecimal(row.original.rating, uiLanguage),
+				cell: RatingCell,
 				meta: { hideOnMobile: true },
 			},
 			{
-				accessorKey: "language",
+				id: "language",
 				header: t("games:columns.language"),
-				cell: ({ row, table }) => (
-					<EditableSelectCell
-						label={t("games:columns.language")}
-						readOnly={!canWrite}
-						value={row.original.language ?? LANGUAGE_NONE}
-						emptyValue={LANGUAGE_NONE}
-						items={languageEditItems}
-						hasSearch
-						editing={!!table.options.meta?.isEditing?.(row.original.id, "language")}
-						onStartEdit={() => startEdit(row.original.id, "language")}
-						onStopEdit={stopEdit}
-						onChange={(language) =>
-							updateGame({ ...row.original, language: language === LANGUAGE_NONE ? null : language })
-						}
-					/>
-				),
+				cell: LanguageCell,
 				meta: { hideOnMobile: true },
 			},
 			{
-				accessorKey: "state",
+				id: "state",
 				header: t("games:columns.state"),
-				cell: ({ row, table }) => (
-					<EditableSelectCell
-						label={t("games:columns.state")}
-						readOnly={!canWrite}
-						value={row.original.state}
-						items={stateEditItems}
-						editing={!!table.options.meta?.isEditing?.(row.original.id, "state")}
-						onStartEdit={() => startEdit(row.original.id, "state")}
-						onStopEdit={stopEdit}
-						onChange={(state) =>
-							updateGame(withStateChange(row.original, state as GameState, priceMap.get(row.original.id)))
-						}
-					/>
-				),
+				cell: StateCell,
 				meta: { hideOnMobile: true },
 			},
 			{
-				accessorKey: "additionDate",
+				id: "storage",
+				header: t("games:columns.storage"),
+				cell: StorageCell,
+				meta: { hideOnMobile: true },
+			},
+			{
+				id: "additionDate",
 				header: t("games:columns.added"),
-				cell: ({ row }) =>
-					row.original.additionDate && dateFormat
-						? toDisplay(row.original.additionDate, dateFormat, uiLanguage ?? "en-US")
-						: "-",
+				cell: AdditionDateCell,
 				meta: { hideOnMobile: true },
 			},
 			{
-				accessorKey: "buyingPrice",
+				id: "buyingPrice",
 				header: t("games:columns.price"),
-				cell: ({ row, table }) => (
-					<EditableNumberCell
-						readOnly={!canWrite}
-						value={row.original.buyingPrice}
-						min={0}
-						prefix={currency}
-						format={(price) => formatPriceOrEmpty(price, currency, uiLanguage)}
-						editing={!!table.options.meta?.isEditing?.(row.original.id, "buyingPrice")}
-						onStartEdit={() => startEdit(row.original.id, "buyingPrice")}
-						onStopEdit={stopEdit}
-						onChange={(buyingPrice) => updateGame({ ...row.original, buyingPrice })}
-						ariaLabel={`${t("games:columns.price")}: ${row.original.title}`}
-					/>
-				),
+				cell: BuyingPriceCell,
 				meta: { hideOnMobile: true },
 			},
 			{
-				accessorKey: "shopUrl",
+				id: "shopUrl",
 				header: t("games:columns.shop"),
 				enableSorting: false,
-				cell: ({ row }) => {
-					const url = SafeHttpUrl(priceMap.get(row.original.id)?.shopUrl ?? row.original.shopUrl);
-					return url ? (
-						<a
-							href={url}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="inline-flex items-center gap-1 text-primary-text hover:text-indigo-300"
-						>
-							<SquareOutIcon className="size-4" />
-							{t("games:columns.shop")}
-						</a>
-					) : (
-						"-"
-					);
-				},
+				cell: ShopUrlCell,
 			},
 			{
-				accessorKey: "bggId",
+				id: "bggId",
 				header: t("games:columns.bgg"),
 				enableSorting: false,
-				cell: ({ row }) =>
-					row.original.bggId ? (
-						<a
-							href={`https://boardgamegeek.com/boardgame/${row.original.bggId}`}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="inline-flex items-center gap-1 text-primary-text hover:text-indigo-300"
-						>
-							<SquareOutIcon className="size-4" />
-							{t("games:columns.bgg")}
-						</a>
-					) : (
-						"-"
-					),
+				cell: BggIdCell,
 			},
 			...(showLivePrices
 				? [
 						{
 							id: "current-price",
 							header: t("games:columns.current-price"),
-							accessorFn: (game: Game) => priceMap.get(game.id)?.price ?? undefined,
-							sortUndefined: "last" as const,
-							cell: ({ row }: { row: { original: Game } }) => (
-								<LivePrice livePrice={priceMap.get(row.original.id)} currency={currency} uiLanguage={uiLanguage} />
-							),
+							cell: CurrentPriceCell,
 							meta: { hideOnMobile: true },
 						},
 					]
 				: []),
 		],
-		[
-			t,
-			currency,
-			uiLanguage,
-			dateFormat,
-			formatRange,
-			formatDuration,
-			updateGame,
-			stateEditItems,
-			languageEditItems,
-			showLivePrices,
-			priceMap,
-			startEdit,
-			stopEdit,
-			canWrite,
-		],
+		[t, canWrite, showLivePrices],
 	);
 
-	const columnWidths: (string | null)[] = [null, null, null, null, null, "w-52", "w-52"];
+	const columnWidths: (string | null)[] = [
+		...(canWrite ? ["w-10"] : []),
+		null,
+		null,
+		null,
+		null,
+		null,
+		"w-52",
+		"w-52",
+		"w-56",
+	];
+	const rowClassName = useCallback(
+		(row: GameRow) =>
+			cx(
+				rowKindClassName[row.kind],
+				row.kind === "collection" && dimmed?.has(row.game.id) && "[&>td>*:not([data-keep])]:opacity-45",
+			),
+		[dimmed],
+	);
 
 	return (
 		<>
@@ -330,16 +454,44 @@ export const GamesTableView = (props: Props) => {
 					)}
 				</div>
 			)}
+			{selectedIds.length > 0 && (
+				<section
+					aria-label={t("games:table.selection", { count: selectedIds.length })}
+					className="flex flex-wrap items-center gap-3 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 motion-safe:animate-rise-in motion-reduce:animate-fade-in"
+				>
+					<span className="text-sm">
+						<span className="font-bold tabular-nums text-card-value">{selectedIds.length}</span>{" "}
+						{t("games:table.selected", { count: selectedIds.length })}
+					</span>
+					<BgtButton variant="cancel" size="1" onClick={() => setSelected(new Set())}>
+						{t("games:table.clear-selection")}
+					</BgtButton>
+					<StoragePicker
+						className="min-w-60 flex-1 md:flex-none"
+						value={null}
+						placeholder={t("games:table.move-to-storage")}
+						aria-label={t("games:table.move-to-storage")}
+						canCreate
+						onChange={(place) => {
+							if (!place) return;
+							void store(StorageItemType.Game, selectedIds, place).then(() => setSelected(new Set()));
+						}}
+					/>
+				</section>
+			)}
 			<div className="hidden md:block">
-				<BgtDataTable
-					columns={columns}
-					data={games}
-					meta={tableMeta}
-					enableSorting={false}
-					isLoading={false}
-					noDataMessage={t("games:table.empty")}
-					widths={columnWidths}
-				/>
+				<GamesTableContext.Provider value={tableContext}>
+					<BgtDataTable
+						columns={columns}
+						data={rows}
+						meta={tableMeta}
+						enableSorting={false}
+						isLoading={false}
+						noDataMessage={t("games:table.empty")}
+						widths={columnWidths}
+						rowClassName={rowClassName}
+					/>
+				</GamesTableContext.Provider>
 			</div>
 			<div className="md:hidden">
 				<GameTableCards
@@ -358,6 +510,7 @@ export const GamesTableView = (props: Props) => {
 					startEdit={startEdit}
 					stopEdit={stopEdit}
 					updateGame={updateGame}
+					updateExpansion={updateExpansion}
 				/>
 			</div>
 		</>

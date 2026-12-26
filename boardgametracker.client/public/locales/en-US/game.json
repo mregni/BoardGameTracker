@@ -14,7 +14,9 @@
     "duplicate": "Game already exists",
     "deleted": "Game deleted",
     "updated": "Game saved",
-    "update-failed": "Failed updating game"
+    "update-failed": "Failed updating game",
+    "expansion-created": "Added as an expansion of {{title}}",
+    "expansion-update-failed": "Failed updating the expansion"
   },
   "added-date": {
     "label": "Date added",
@@ -59,7 +61,13 @@
       "description": "Not on BoardGameGeek? Add the expansion by name.",
       "placeholder": "Expansion name",
       "add": "Add"
-    }
+    },
+    "prices": {
+      "base": "Base game",
+      "expansions": "Expansions owned",
+      "together": "Together"
+    },
+    "base-stored": "Base game stored in {{path}}"
   },
   "manuals": {
     "title": "Manuals",
@@ -251,5 +259,11 @@
     "count_other": "Played {{count}} times",
     "total": "{{duration}} in total",
     "last": "last played {{relative}}"
+  },
+  "storage": {
+    "only-owned": "Only owned and for trade get a place",
+    "in-base-box": "Stored in the {{title}} box",
+    "expansions-elsewhere_one": "{{count}} expansion stored elsewhere",
+    "expansions-elsewhere_other": "{{count}} expansions stored elsewhere"
   }
 }

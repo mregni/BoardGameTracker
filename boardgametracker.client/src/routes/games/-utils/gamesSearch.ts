@@ -3,15 +3,18 @@ import {
 	type AgeBucket,
 	type GameSort,
 	type GamesFilterSearch,
+	type GameType,
+	NO_STORAGE,
 	PLAY_TIMES,
 	PLAYER_COUNTS,
 	type WeightBucket,
 } from "../-components/GamesFilters";
 
-const WEIGHT_BUCKETS: WeightBucket[] = ["light", "medium", "heavy"];
-const AGE_BUCKETS: AgeBucket[] = ["0-6", "7-9", "10-12", "13plus"];
+const WEIGHT_BUCKETS = new Set<WeightBucket>(["light", "medium", "heavy"]);
+const AGE_BUCKETS = new Set<AgeBucket>(["0-6", "7-9", "10-12", "13plus"]);
 export const GAME_SORTS: GameSort[] = ["title", "plays", "last-played", "added", "rating", "weight"];
 const GAME_STATES = Object.values(GameState) as string[];
+const GAME_TYPES = new Set<GameType>(["expansions", "any"]);
 
 const parsePositiveInt = (value: unknown): number | undefined => {
 	const parsed = Number(value);
@@ -39,11 +42,16 @@ export const parseGamesSearch = (search: Record<string, unknown>): GamesFilterSe
 		category: parseText(search.category),
 		players: parseOneOf(search.players, PLAYER_COUNTS),
 		playTime: parseOneOf(search.playTime, PLAY_TIMES),
-		weight: WEIGHT_BUCKETS.includes(weight) ? weight : undefined,
-		age: AGE_BUCKETS.includes(age) ? age : undefined,
+		weight: WEIGHT_BUCKETS.has(weight) ? weight : undefined,
+		age: AGE_BUCKETS.has(age) ? age : undefined,
 		state: GAME_STATES.includes(search.state as string) ? (search.state as GameState) : undefined,
 		language: parseText(search.language),
 		inStock: search.inStock === true || search.inStock === "true" ? true : undefined,
+		storage:
+			typeof search.storage === "string" && (search.storage === NO_STORAGE || /^\d+:\d*$/.test(search.storage))
+				? search.storage
+				: undefined,
+		type: GAME_TYPES.has(search.type as GameType) ? (search.type as GameType) : undefined,
 		sort: sort !== "title" && GAME_SORTS.includes(sort) ? sort : undefined,
 	};
 };
@@ -105,8 +113,20 @@ export const pickWheelGames = (
 		.slice(0, max)
 		.map(({ game }) => game);
 
+export const ownedExpansionsPrice = (game: Game): number =>
+	game.expansions
+		.filter((expansion) => expansion.state === GameState.Owned)
+		.reduce((sum, expansion) => sum + (expansion.buyingPrice ?? 0), 0);
+
+export const collectionPrice = (game: Game): number | null => {
+	const expansions = ownedExpansionsPrice(game);
+	return game.buyingPrice == null && expansions === 0 ? null : (game.buyingPrice ?? 0) + expansions;
+};
+
 export const ownedPriceStats = (games: Game[]) => {
-	const priced = games.filter((game) => game.state === GameState.Owned && (game.buyingPrice ?? 0) > 0);
-	const total = priced.reduce((sum, game) => sum + (game.buyingPrice ?? 0), 0);
-	return { total, mean: priced.length > 0 ? total / priced.length : 0, pricedCount: priced.length };
+	const prices = games
+		.map((game) => (game.state === GameState.Owned ? (game.buyingPrice ?? 0) : 0) + ownedExpansionsPrice(game))
+		.filter((price) => price > 0);
+	const total = prices.reduce((sum, price) => sum + price, 0);
+	return { total, mean: prices.length > 0 ? total / prices.length : 0, pricedCount: prices.length };
 };

@@ -135,6 +135,7 @@ public class DashboardServiceTests
         _sessionRepositoryMock.Verify(x => x.GetTotalPlayTime(Token), Times.Once);
         _sessionRepositoryMock.Verify(x => x.GetMeanPlayTime(Token), Times.Once);
         _gameStatisticsRepositoryMock.Verify(x => x.GetTotalPayedAsync(Token), Times.Once);
+        _gameStatisticsRepositoryMock.Verify(x => x.GetTotalPayedForExpansionsAsync(Token), Times.Once);
         _gameStatisticsRepositoryMock.Verify(x => x.CountPricedOwnedGamesAsync(Token), Times.Once);
         _gameRepositoryMock.Verify(x => x.GetTotalExpansionCount(Token), Times.Once);
         _sessionRepositoryMock.Verify(x => x.CountAsync(StartedSince(MonthStartUtc), Token), Times.Once);
@@ -183,6 +184,7 @@ public class DashboardServiceTests
         _sessionRepositoryMock.Setup(x => x.CountAsync(Token)).ReturnsAsync(100);
         _sessionRepositoryMock.Setup(x => x.GetTotalPlayTime(Token)).ReturnsAsync(5000.0);
         _gameStatisticsRepositoryMock.Setup(x => x.GetTotalPayedAsync(Token)).ReturnsAsync(887.5m);
+        _gameStatisticsRepositoryMock.Setup(x => x.GetTotalPayedForExpansionsAsync(Token)).ReturnsAsync(120m);
         _gameStatisticsRepositoryMock.Setup(x => x.CountPricedOwnedGamesAsync(Token)).ReturnsAsync(25);
         _gameRepositoryMock.Setup(x => x.GetTotalExpansionCount(Token)).ReturnsAsync(15);
         _sessionRepositoryMock.Setup(x => x.GetMeanPlayTime(Token)).ReturnsAsync(50.0);
@@ -196,6 +198,7 @@ public class DashboardServiceTests
         result.SessionsPlayed.Should().Be(100);
         result.TotalPlayedTime.Should().Be(5000.0);
         result.TotalCollectionValue.Should().Be(887.5m);
+        result.ExpansionCollectionValue.Should().Be(120m);
         result.PricedGameCount.Should().Be(25);
         result.ExpansionsOwned.Should().Be(15);
         result.AvgSessionTime.Should().Be(50.0);
@@ -234,6 +237,7 @@ public class DashboardServiceTests
         var result = await _sut.GetStatistics(null, Token);
 
         result.TotalCollectionValue.Should().BeNull();
+        result.ExpansionCollectionValue.Should().BeNull();
         result.PricedGameCount.Should().Be(0);
 
         VerifyGetStatisticsCalls();
@@ -396,13 +400,13 @@ public class DashboardServiceTests
     {
         _gameStatisticsRepositoryMock
             .Setup(x => x.GetMostPlayedGames(4, Token))
-            .ReturnsAsync(new List<(int GameId, string Title, string? Image, int PlayCount)> { (1, "Catan", "catan.jpg", 20), (2, "Ticket to Ride", "ttr.jpg", 15) });
+            .ReturnsAsync([(1, "Catan", "catan.jpg", 20), (2, "Ticket to Ride", "ttr.jpg", 15)]);
         _gameStatisticsRepositoryMock
             .Setup(x => x.GetMostPlayedGamesSince(4, YearStartUtc, Token))
-            .ReturnsAsync(new List<(int GameId, string Title, string? Image, int PlayCount)> { (2, "Ticket to Ride", "ttr.jpg", 3) });
+            .ReturnsAsync([(2, "Ticket to Ride", "ttr.jpg", 3)]);
         _gameStatisticsRepositoryMock
             .Setup(x => x.GetMostPlayedGamesSince(4, MonthStartUtc, Token))
-            .ReturnsAsync(new List<(int GameId, string Title, string? Image, int PlayCount)> { (1, "Catan", "catan.jpg", 5) });
+            .ReturnsAsync([(1, "Catan", "catan.jpg", 5)]);
 
         var result = await _sut.GetStatistics(null, Token);
 
@@ -425,7 +429,7 @@ public class DashboardServiceTests
     {
         _playerRepositoryMock
             .Setup(x => x.GetWinTotals(Token))
-            .ReturnsAsync(new List<(int Id, string Name, string? Image, int PlayCount, int WinCount)> { (2, "Jane", null, 20, 12), (1, "John", "john.jpg", 25, 15) });
+            .ReturnsAsync([(2, "Jane", null, 20, 12), (1, "John", "john.jpg", 25, 15)]);
 
         var result = await _sut.GetStatistics(null, Token);
 
@@ -447,14 +451,14 @@ public class DashboardServiceTests
     {
         _playerRepositoryMock
             .Setup(x => x.GetWinTotals(Token))
-            .ReturnsAsync(new List<(int Id, string Name, string? Image, int PlayCount, int WinCount)>
-            {
+            .ReturnsAsync(
+            [
                 (1, "Jules", null, 30, 13),
                 (2, "Bram", null, 26, 13),
                 (3, "Sofie", null, 20, 20),
                 (4, "Anna", null, 26, 13),
                 (5, "Kathleen", null, 10, 2)
-            });
+            ]);
 
         var result = await _sut.GetStatistics(null, Token);
 
@@ -635,7 +639,7 @@ public class DashboardServiceTests
         _playerRepositoryMock.Setup(x => x.CountActivePlayersSince(localYearStartUtc, Token)).ReturnsAsync(2);
         _gameStatisticsRepositoryMock
             .Setup(x => x.GetMostPlayedGamesSince(4, localYearStartUtc, Token))
-            .ReturnsAsync(new List<(int GameId, string Title, string? Image, int PlayCount)> { (1, "Catan", null, 1) });
+            .ReturnsAsync([(1, "Catan", null, 1)]);
 
         var result = await _sut.GetStatistics(null, Token);
 
@@ -647,6 +651,7 @@ public class DashboardServiceTests
         _gameStatisticsRepositoryMock.Verify(x => x.GetMostPlayedGamesSince(4, localYearStartUtc, Token), Times.Exactly(2));
         _gameStatisticsRepositoryMock.Verify(x => x.GetMostPlayedGames(4, Token), Times.Once);
         _gameStatisticsRepositoryMock.Verify(x => x.GetTotalPayedAsync(Token), Times.Once);
+        _gameStatisticsRepositoryMock.Verify(x => x.GetTotalPayedForExpansionsAsync(Token), Times.Once);
         _gameStatisticsRepositoryMock.Verify(x => x.CountPricedOwnedGamesAsync(Token), Times.Once);
         _gameStatisticsRepositoryMock.Verify(x => x.GetGameStateCounts(Token), Times.Once);
         _gameRepositoryMock.Verify(x => x.CountAsync(Token), Times.Once);
@@ -677,6 +682,7 @@ public class DashboardServiceTests
         _sessionRepositoryMock.Setup(x => x.GetTotalPlayTime(Token)).ReturnsAsync(0);
         _sessionRepositoryMock.Setup(x => x.GetMeanPlayTime(Token)).ReturnsAsync(0);
         _gameStatisticsRepositoryMock.Setup(x => x.GetTotalPayedAsync(Token)).ReturnsAsync((decimal?)null);
+        _gameStatisticsRepositoryMock.Setup(x => x.GetTotalPayedForExpansionsAsync(Token)).ReturnsAsync((decimal?)null);
         _gameStatisticsRepositoryMock.Setup(x => x.CountPricedOwnedGamesAsync(Token)).ReturnsAsync(0);
         _gameRepositoryMock.Setup(x => x.GetTotalExpansionCount(Token)).ReturnsAsync(0);
         _sessionRepositoryMock.Setup(x => x.CountAsync(StartedSince(MonthStartUtc), Token)).ReturnsAsync(0);

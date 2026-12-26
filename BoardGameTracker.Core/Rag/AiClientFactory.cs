@@ -93,9 +93,7 @@ public class AiClientFactory : IAiClientFactory
         }
 
         _logger.LogInformation("Pulling AI model {Model}", model);
-        await foreach (var _ in client.PullModelAsync(model, cancellationToken))
-        {
-        }
+        await client.PullModelAsync(model, cancellationToken).LastOrDefaultAsync(cancellationToken);
         _logger.LogInformation("Finished pulling AI model {Model}", model);
     }
 
@@ -134,8 +132,7 @@ public class AiClientFactory : IAiClientFactory
             };
 
             var response = await _client.EmbedAsync(request, cancellationToken);
-            return new GeneratedEmbeddings<Embedding<float>>(
-                response.Embeddings.Select(embedding => new Embedding<float>(embedding)));
+            return [.. response.Embeddings.Select(embedding => new Embedding<float>(embedding))];
         }
 
         public object? GetService(Type serviceType, object? serviceKey = null) =>

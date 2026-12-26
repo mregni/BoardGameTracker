@@ -11,4 +11,20 @@ export interface ImportGame {
 	price: number;
 	addedDate: Date;
 	lastModified: Date;
+	baseGameBggId: number | null;
+	baseGameTitle: string | null;
+	addedForExpansion?: boolean;
+	lockedByExpansion?: boolean;
+}
+
+export interface CsvRejectedRow {
+	line: number;
+	title: string;
+	bggId: number | null;
+	reason: string;
+}
+
+export interface CsvImportResult {
+	games: ImportGame[];
+	rejected: CsvRejectedRow[];
 }
