@@ -489,7 +489,7 @@
       "misconfigured": "De basis-URL of API-sleutel is ongeldig",
       "unexpected-response": "De dienst gaf een onverwacht antwoord"
     },
-    "test-hint": "Sla een API-sleutel op om de verbinding te testen",
-    "test-hint-change-detection": "Sla de basis-URL en een API-sleutel op om de verbinding te testen"
+    "test-hint": "Vul een API-sleutel in om de verbinding te testen",
+    "test-hint-change-detection": "Vul de basis-URL en een API-sleutel in om de verbinding te testen"
   }
 }

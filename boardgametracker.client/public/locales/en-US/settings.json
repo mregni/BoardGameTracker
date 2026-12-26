@@ -489,7 +489,7 @@
       "misconfigured": "The base URL or API key is not valid",
       "unexpected-response": "The service sent an unexpected response"
     },
-    "test-hint": "Save an API key to test the connection",
-    "test-hint-change-detection": "Save the base URL and an API key to test the connection"
+    "test-hint": "Enter an API key to test the connection",
+    "test-hint-change-detection": "Enter the base URL and an API key to test the connection"
   }
 }

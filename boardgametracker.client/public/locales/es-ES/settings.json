@@ -489,7 +489,7 @@
       "misconfigured": "La URL base o la clave API no son válidas",
       "unexpected-response": "El servicio envió una respuesta inesperada"
     },
-    "test-hint": "Guarda una clave API para probar la conexión",
-    "test-hint-change-detection": "Guarda la URL base y una clave API para probar la conexión"
+    "test-hint": "Introduce una clave API para probar la conexión",
+    "test-hint-change-detection": "Introduce la URL base y una clave API para probar la conexión"
   }
 }

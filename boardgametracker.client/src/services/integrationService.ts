@@ -1,4 +1,4 @@
-import type { IntegrationKind, IntegrationStatus } from "@/models/Settings/IntegrationStatus";
+import type { IntegrationKind, IntegrationStatus, IntegrationTestDraft } from "@/models/Settings/IntegrationStatus";
 import { axiosInstance } from "../utils/axiosInstance";
 
 const domain = "settings/integrations";
@@ -9,8 +9,11 @@ export const getIntegrationStatusesCall = (): Promise<IntegrationStatus[]> => {
 	});
 };
 
-export const testIntegrationCall = (integration: IntegrationKind): Promise<IntegrationStatus> => {
-	return axiosInstance.post<IntegrationStatus>(`${domain}/${integration}/test`).then((response) => {
+export const testIntegrationCall = (
+	integration: IntegrationKind,
+	draft: IntegrationTestDraft,
+): Promise<IntegrationStatus> => {
+	return axiosInstance.post<IntegrationStatus>(`${domain}/${integration}/test`, draft).then((response) => {
 		return response.data;
 	});
 };

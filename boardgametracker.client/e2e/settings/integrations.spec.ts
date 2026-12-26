@@ -25,9 +25,9 @@ test("shows both integrations as not configured", async ({ page }) => {
 
 	await expect(statuses).toHaveText(["Not configured", "Not configured"]);
 	await expect(tests.nth(0)).toBeDisabled();
-	await expect(tests.nth(0)).toHaveAttribute("title", "Save an API key to test the connection");
+	await expect(tests.nth(0)).toHaveAttribute("title", "Enter an API key to test the connection");
 	await expect(tests.nth(1)).toBeDisabled();
-	await expect(tests.nth(1)).toHaveAttribute("title", "Save the base URL and an API key to test the connection");
+	await expect(tests.nth(1)).toHaveAttribute("title", "Enter the base URL and an API key to test the connection");
 	await expect(page.getByRole("button", { name: "Remove API key" })).toHaveCount(0);
 	await expect(page.getByRole("textbox", { name: "BGG API key" })).toHaveValue("");
 	await expect(page.getByRole("textbox", { name: "BGG API key" })).toHaveAttribute("type", "password");
