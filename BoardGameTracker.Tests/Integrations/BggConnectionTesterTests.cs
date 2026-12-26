@@ -4,6 +4,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using BoardGameTracker.Common.DTOs;
 using BoardGameTracker.Common.Enums;
 using BoardGameTracker.Common.Models.Integrations;
 using BoardGameTracker.Core.Integrations;
@@ -220,5 +221,43 @@ public class BggConnectionTesterTests
             Requests.Add(request);
             return Task.FromResult(Respond(request));
         }
+    }
+
+    [Fact]
+    public async Task TestDraftAsync_ShouldSendTheDraftKey_WithoutReadingTheSavedKey()
+    {
+        _handler.Respond = _ => new HttpResponseMessage(HttpStatusCode.Unauthorized);
+
+        var result = await _tester.TestDraftAsync(new IntegrationTestDto { ApiKey = " draft-key " });
+
+        result.Should().Be(IntegrationTestResult.Unauthorized);
+        _handler.Requests.Should().ContainSingle().Which.Headers.Authorization!.Parameter.Should().Be("draft-key");
+        _httpClientFactoryMock.Verify(x => x.CreateClient(BggConnectionTester.HttpClientName), Times.Once);
+        _loggerMock.VerifyLog(LogLevel.Warning, "BoardGameGeek connection test returned 401");
+        VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task TestDraftAsync_ShouldUseTheSavedKey_WhenTheDraftKeyIsEmpty()
+    {
+        _handler.Respond = _ => new HttpResponseMessage(HttpStatusCode.OK);
+
+        var result = await _tester.TestDraftAsync(new IntegrationTestDto { ApiKey = string.Empty });
+
+        result.Should().Be(IntegrationTestResult.Ok);
+        _handler.Requests.Should().ContainSingle().Which.Headers.Authorization!.Parameter.Should().Be(ApiKey);
+        _settingsServiceMock.Verify(x => x.GetBggApiKeyAsync(), Times.Once);
+        _httpClientFactoryMock.Verify(x => x.CreateClient(BggConnectionTester.HttpClientName), Times.Once);
+        VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task TestDraftAsync_ShouldReportNotConfigured_WhenTheDraftClearsTheKey()
+    {
+        var result = await _tester.TestDraftAsync(new IntegrationTestDto { ApiKey = null });
+
+        result.Should().Be(IntegrationTestResult.NotConfigured);
+        _handler.Requests.Should().BeEmpty();
+        VerifyNoOtherCalls();
     }
 }

@@ -40,14 +40,16 @@ interface HarnessProps {
 	initialApiKey?: string | null;
 	changeDetectionStatus?: ChangeDetectionConfigStatus;
 	initialChangeDetectionApiKey?: string | null;
+	initialChangeDetectionBaseUrl?: string;
 }
 
 const Harness = ({
 	bggStatus,
 	disabled = false,
-	initialApiKey = null,
+	initialApiKey = "",
 	changeDetectionStatus = readOnlyChangeDetectionStatus,
-	initialChangeDetectionApiKey = null,
+	initialChangeDetectionApiKey = "",
+	initialChangeDetectionBaseUrl = "http://cd:5000",
 }: HarnessProps) => {
 	const form = useAppForm({
 		...settingsFormOpts,
@@ -55,6 +57,7 @@ const Harness = ({
 			...settingsFormOpts.defaultValues,
 			bggApiKey: initialApiKey,
 			changeDetectionApiKey: initialChangeDetectionApiKey,
+			changeDetectionBaseUrl: initialChangeDetectionBaseUrl,
 		},
 	});
 
@@ -284,7 +287,7 @@ describe("BggSettings", () => {
 			const testing = await screen.findByRole("button", { name: "integrations.testing" });
 			expect(testing).toBeDisabled();
 			expect(testing).toHaveAttribute("aria-busy", "true");
-			expect(testIntegrationCall).toHaveBeenCalledWith("bgg", expect.anything());
+			expect(testIntegrationCall).toHaveBeenCalledWith("bgg", { apiKey: "" });
 
 			resolveTest({
 				integration: "bgg",
@@ -315,10 +318,53 @@ describe("BggSettings", () => {
 
 			expect(await screen.findByText("integrations.status.unreachable")).toBeInTheDocument();
 			expect(screen.getByText("integrations.reason.timeout")).toBeInTheDocument();
-			expect(testIntegrationCall).toHaveBeenCalledWith("changeDetection", expect.anything());
+			expect(testIntegrationCall).toHaveBeenCalledWith("changeDetection", { baseUrl: "http://cd:5000", apiKey: "" });
 		});
 
-		it("should not allow a test before a key is saved", async () => {
+		it("should test the typed values before they are saved", async () => {
+			const user = userEvent.setup();
+			testIntegrationCall.mockResolvedValue({
+				integration: "changeDetection",
+				status: "ok",
+				checkedAt: "2026-10-16T09:31:00Z",
+				messageKey: "ok",
+			});
+			renderWithProviders(
+				<Harness
+					bggStatus={createBggStatus()}
+					changeDetectionStatus={cdNotConfigured}
+					initialChangeDetectionBaseUrl=""
+				/>,
+			);
+			await screen.findByText("integrations.status.ok");
+			const cdTest = () => screen.getAllByRole("button", { name: "integrations.test" })[1];
+			expect(cdTest()).toBeDisabled();
+
+			await user.type(screen.getByLabelText("changedetection.base-url.label"), "http://new:5000");
+			expect(cdTest()).toBeDisabled();
+			await user.type(screen.getByLabelText("changedetection.api-key.label"), "new-key");
+			await user.click(cdTest());
+
+			expect(testIntegrationCall).toHaveBeenCalledWith("changeDetection", {
+				baseUrl: "http://new:5000",
+				apiKey: "new-key",
+			});
+		});
+
+		it("should not allow a test after the saved key is removed", async () => {
+			renderWithProviders(
+				<Harness
+					bggStatus={createBggStatus()}
+					changeDetectionStatus={cdConfigured}
+					initialChangeDetectionApiKey={null}
+				/>,
+			);
+			await screen.findByText("integrations.status.ok");
+
+			expect(screen.getAllByRole("button", { name: "integrations.test" })[1]).toBeDisabled();
+		});
+
+		it("should not allow a test without a key", async () => {
 			renderWithProviders(<Harness bggStatus={createBggStatus()} changeDetectionStatus={cdNotConfigured} />);
 			await screen.findByText("integrations.status.ok");
 

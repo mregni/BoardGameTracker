@@ -64,7 +64,7 @@ public class IntegrationsControllerTests
         var status = Status(expected, IntegrationConnectionStatus.Unauthorized);
         _serviceMock.Setup(x => x.TestAsync(expected, _token)).ReturnsAsync(status);
 
-        var result = await _controller.Test(integration, _token);
+        var result = await _controller.Test(integration, null, _token);
 
         result.Should().BeOfType<OkObjectResult>().Which.Value.Should().BeSameAs(status);
         _serviceMock.Verify(x => x.TestAsync(expected, _token), Times.Once);
@@ -77,9 +77,23 @@ public class IntegrationsControllerTests
     [InlineData("openai")]
     public async Task Test_ShouldReturnNotFound_ForAnUnknownIntegration(string integration)
     {
-        var result = await _controller.Test(integration, _token);
+        var result = await _controller.Test(integration, null, _token);
 
         result.Should().BeOfType<NotFoundResult>();
+        VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task Test_ShouldTestTheDraft_WhenOneIsPosted()
+    {
+        var draft = new IntegrationTestDto { BaseUrl = "http://cd:5000", ApiKey = "draft-key" };
+        var status = Status(IntegrationKind.ChangeDetection, IntegrationConnectionStatus.Ok);
+        _serviceMock.Setup(x => x.TestDraftAsync(IntegrationKind.ChangeDetection, draft, _token)).ReturnsAsync(status);
+
+        var result = await _controller.Test("changeDetection", draft, _token);
+
+        result.Should().BeOfType<OkObjectResult>().Which.Value.Should().BeSameAs(status);
+        _serviceMock.Verify(x => x.TestDraftAsync(IntegrationKind.ChangeDetection, draft, _token), Times.Once);
         VerifyNoOtherCalls();
     }
 }

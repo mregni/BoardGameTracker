@@ -2,6 +2,11 @@ export type IntegrationKind = "bgg" | "changeDetection";
 
 export type IntegrationConnectionStatus = "ok" | "notConfigured" | "unauthorized" | "unreachable" | "rateLimited";
 
+export interface IntegrationTestDraft {
+	baseUrl?: string;
+	apiKey: string | null;
+}
+
 export interface IntegrationStatus {
 	integration: IntegrationKind;
 	status: IntegrationConnectionStatus;

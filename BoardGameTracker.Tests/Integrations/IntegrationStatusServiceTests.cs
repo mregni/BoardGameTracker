@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using BoardGameTracker.Common.DTOs;
 using BoardGameTracker.Common.Enums;
 using BoardGameTracker.Common.Models.Integrations;
 using BoardGameTracker.Core.Common;
@@ -127,6 +128,29 @@ public class IntegrationStatusServiceTests
     public void CacheDuration_ShouldBeShort()
     {
         IntegrationStatusService.CacheDuration.Should().Be(TimeSpan.FromMinutes(5));
+        VerifyTesterSetup();
+        VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task TestDraftAsync_ShouldNotReplaceTheCachedStatus()
+    {
+        var draft = new IntegrationTestDto { BaseUrl = "http://cd:5000", ApiKey = "draft-key" };
+        _changeDetectionTesterMock.Setup(x => x.TestDraftAsync(draft, _token)).ReturnsAsync(IntegrationTestResult.Ok);
+
+        var all = await _service.GetAllAsync(_token);
+        var tested = await _service.TestDraftAsync(IntegrationKind.ChangeDetection, draft, _token);
+        var cached = await _service.GetAllAsync(_token);
+
+        tested.Integration.Should().Be(IntegrationKind.ChangeDetection);
+        tested.Status.Should().Be(IntegrationConnectionStatus.Ok);
+        tested.CheckedAt.Should().Be(Now);
+        cached[1].Should().BeSameAs(all[1]);
+        cached[1].Status.Should().Be(IntegrationConnectionStatus.NotConfigured);
+        _bggTesterMock.Verify(x => x.TestAsync(_token), Times.Once);
+        _changeDetectionTesterMock.Verify(x => x.TestAsync(_token), Times.Once);
+        _changeDetectionTesterMock.Verify(x => x.TestDraftAsync(draft, _token), Times.Once);
+        _dateTimeProviderMock.VerifyGet(x => x.UtcNow, Times.Exactly(3));
         VerifyTesterSetup();
         VerifyNoOtherCalls();
     }

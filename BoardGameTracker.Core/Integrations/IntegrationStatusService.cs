@@ -1,5 +1,6 @@
 using BoardGameTracker.Common.DTOs;
 using BoardGameTracker.Common.Enums;
+using BoardGameTracker.Common.Models.Integrations;
 using BoardGameTracker.Core.Common;
 using BoardGameTracker.Core.Integrations.Interfaces;
 using Microsoft.Extensions.Caching.Memory;
@@ -49,6 +50,16 @@ public class IntegrationStatusService : IIntegrationStatusService
         return RunAsync(tester, cancellationToken);
     }
 
+    public async Task<IntegrationStatusDto> TestDraftAsync(
+        IntegrationKind integration,
+        IntegrationTestDto draft,
+        CancellationToken cancellationToken = default)
+    {
+        var tester = _testers.First(candidate => candidate.Integration == integration);
+        var result = await tester.TestDraftAsync(draft, cancellationToken);
+        return ToDto(integration, result);
+    }
+
     public void Invalidate()
     {
         foreach (var integration in Enum.GetValues<IntegrationKind>())
@@ -60,17 +71,18 @@ public class IntegrationStatusService : IIntegrationStatusService
     private async Task<IntegrationStatusDto> RunAsync(IIntegrationTester tester, CancellationToken cancellationToken)
     {
         var result = await tester.TestAsync(cancellationToken);
-        var status = new IntegrationStatusDto
-        {
-            Integration = tester.Integration,
-            Status = result.Status,
-            MessageKey = result.MessageKey,
-            CheckedAt = _dateTimeProvider.UtcNow
-        };
-
+        var status = ToDto(tester.Integration, result);
         _cache.Set(CacheKey(tester.Integration), status, CacheDuration);
         return status;
     }
+
+    private IntegrationStatusDto ToDto(IntegrationKind integration, IntegrationTestResult result) => new()
+    {
+        Integration = integration,
+        Status = result.Status,
+        MessageKey = result.MessageKey,
+        CheckedAt = _dateTimeProvider.UtcNow
+    };
 
     private static string CacheKey(IntegrationKind integration) => CacheKeyPrefix + integration;
 }
