@@ -259,7 +259,16 @@ public class ChangeDetectionClient : IChangeDetectionClient
 
     public async Task<ChangeDetectionStatus> TestConnectionAsync(CancellationToken cancellationToken = default)
     {
-        var (client, status) = await TryCreateClientAsync();
+        var (baseUrl, apiKey) = await _settingsService.GetChangeDetectionSettingsAsync();
+        return await TestConnectionAsync(baseUrl, apiKey, cancellationToken);
+    }
+
+    public async Task<ChangeDetectionStatus> TestConnectionAsync(
+        string? baseUrl,
+        string? apiKey,
+        CancellationToken cancellationToken = default)
+    {
+        var (client, status) = CreateClient(baseUrl, apiKey);
         if (client == null)
         {
             return status;

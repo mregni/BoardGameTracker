@@ -33,7 +33,7 @@ public class IntegrationsController : ControllerBase
     [HttpPost("{integration}/test")]
     [ProducesResponseType<IntegrationStatusDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> Test(string integration, CancellationToken cancellationToken)
+    public async Task<IActionResult> Test(string integration, [FromBody] IntegrationTestDto? draft, CancellationToken cancellationToken)
     {
         IntegrationKind? kind = integration.ToLowerInvariant() switch
         {
@@ -47,7 +47,9 @@ public class IntegrationsController : ControllerBase
             return NotFound();
         }
 
-        var status = await _integrationStatusService.TestAsync(kind.Value, cancellationToken);
+        var status = draft == null
+            ? await _integrationStatusService.TestAsync(kind.Value, cancellationToken)
+            : await _integrationStatusService.TestDraftAsync(kind.Value, draft, cancellationToken);
         return Ok(status);
     }
 }

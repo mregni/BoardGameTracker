@@ -14,6 +14,9 @@ import { SettingsSection } from "./SettingsSection";
 
 const REMOVE_BUTTON_CLASS = "h-11 shrink-0 self-start @sm:self-auto md:h-10";
 
+const hasKey = (apiKey: string | null, isConfigured: boolean) =>
+	apiKey !== null && (apiKey.trim() !== "" || isConfigured);
+
 export const BggSettings = withForm({
 	...settingsFormOpts,
 	props: {
@@ -40,15 +43,19 @@ export const BggSettings = withForm({
 					title={t("bgg.title")}
 					description={t("bgg.description")}
 					aside={
-						<IntegrationStatusRow
-							integration="bgg"
-							status={statusFor("bgg")}
-							isChecking={isChecking}
-							isTesting={testingIntegration === "bgg"}
-							canTest={bggStatus.isConfigured}
-							timeFormat={timeFormat}
-							onTest={testIntegration}
-						/>
+						<form.Subscribe selector={(state) => state.values.bggApiKey}>
+							{(bggApiKey) => (
+								<IntegrationStatusRow
+									integration="bgg"
+									status={statusFor("bgg")}
+									isChecking={isChecking}
+									isTesting={testingIntegration === "bgg"}
+									canTest={hasKey(bggApiKey, bggStatus.isConfigured)}
+									timeFormat={timeFormat}
+									onTest={(integration) => testIntegration({ integration, draft: { apiKey: bggApiKey } })}
+								/>
+							)}
+						</form.Subscribe>
 					}
 				>
 					{bggStatus.isReadOnly ? (
@@ -118,15 +125,21 @@ export const BggSettings = withForm({
 					title={t("changedetection.title")}
 					description={t("changedetection.description")}
 					aside={
-						<IntegrationStatusRow
-							integration="changeDetection"
-							status={statusFor("changeDetection")}
-							isChecking={isChecking}
-							isTesting={testingIntegration === "changeDetection"}
-							canTest={changeDetectionStatus.isConfigured}
-							timeFormat={timeFormat}
-							onTest={testIntegration}
-						/>
+						<form.Subscribe
+							selector={(state) => [state.values.changeDetectionBaseUrl, state.values.changeDetectionApiKey] as const}
+						>
+							{([baseUrl, apiKey]) => (
+								<IntegrationStatusRow
+									integration="changeDetection"
+									status={statusFor("changeDetection")}
+									isChecking={isChecking}
+									isTesting={testingIntegration === "changeDetection"}
+									canTest={baseUrl.trim() !== "" && hasKey(apiKey, changeDetectionStatus.isConfigured)}
+									timeFormat={timeFormat}
+									onTest={(integration) => testIntegration({ integration, draft: { baseUrl, apiKey } })}
+								/>
+							)}
+						</form.Subscribe>
 					}
 				>
 					<div className="flex-1">

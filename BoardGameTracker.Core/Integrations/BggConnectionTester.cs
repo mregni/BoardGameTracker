@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
+using BoardGameTracker.Common.DTOs;
 using BoardGameTracker.Common.Enums;
 using BoardGameTracker.Common.Models.Integrations;
 using BoardGameTracker.Core.Integrations.Interfaces;
@@ -31,7 +32,17 @@ public class BggConnectionTester : IIntegrationTester
 
     public async Task<IntegrationTestResult> TestAsync(CancellationToken cancellationToken = default)
     {
-        var apiKey = await _settingsService.GetBggApiKeyAsync();
+        return await TestKeyAsync(await _settingsService.GetBggApiKeyAsync(), cancellationToken);
+    }
+
+    public async Task<IntegrationTestResult> TestDraftAsync(IntegrationTestDto draft, CancellationToken cancellationToken = default)
+    {
+        var apiKey = draft.ApiKey == string.Empty ? await _settingsService.GetBggApiKeyAsync() : draft.ApiKey;
+        return await TestKeyAsync(apiKey, cancellationToken);
+    }
+
+    private async Task<IntegrationTestResult> TestKeyAsync(string? apiKey, CancellationToken cancellationToken)
+    {
         if (string.IsNullOrWhiteSpace(apiKey))
         {
             return IntegrationTestResult.NotConfigured;

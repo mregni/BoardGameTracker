@@ -38,4 +38,9 @@ public interface IChangeDetectionClient
         CancellationToken cancellationToken = default);
 
     Task<ChangeDetectionStatus> TestConnectionAsync(CancellationToken cancellationToken = default);
+
+    Task<ChangeDetectionStatus> TestConnectionAsync(
+        string? baseUrl,
+        string? apiKey,
+        CancellationToken cancellationToken = default);
 }

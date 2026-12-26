@@ -27,10 +27,11 @@ describe("integrationService", () => {
 		expect(axiosMock.get).toHaveBeenCalledWith("settings/integrations/status");
 	});
 
-	it("tests one integration", async () => {
+	it("tests one integration with the values from the form", async () => {
 		axiosMock.post.mockResolvedValue({ data: status });
+		const draft = { baseUrl: "http://cd:5000", apiKey: "draft-key" };
 
-		await expect(testIntegrationCall("changeDetection")).resolves.toEqual(status);
-		expect(axiosMock.post).toHaveBeenCalledWith("settings/integrations/changeDetection/test");
+		await expect(testIntegrationCall("changeDetection", draft)).resolves.toEqual(status);
+		expect(axiosMock.post).toHaveBeenCalledWith("settings/integrations/changeDetection/test", draft);
 	});
 });

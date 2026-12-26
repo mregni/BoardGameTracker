@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import {
 	type IntegrationKind,
 	type IntegrationStatus,
+	type IntegrationTestDraft,
 	isIntegrationFailure,
 } from "@/models/Settings/IntegrationStatus";
 import { testIntegrationCall } from "@/services/integrationService";
@@ -21,7 +22,8 @@ export const useIntegrationStatus = (enabled = true) => {
 	const query = useQuery({ ...getIntegrationStatuses(), enabled });
 
 	const testMutation = useMutation({
-		mutationFn: testIntegrationCall,
+		mutationFn: ({ integration, draft }: { integration: IntegrationKind; draft: IntegrationTestDraft }) =>
+			testIntegrationCall(integration, draft),
 		onSuccess: (result) => {
 			queryClient.setQueryData<IntegrationStatus[]>(getIntegrationStatuses().queryKey, (current) =>
 				mergeStatus(current, result),
@@ -36,7 +38,7 @@ export const useIntegrationStatus = (enabled = true) => {
 		statusFor,
 		isChecking: query.isFetching,
 		testIntegration: testMutation.mutate,
-		testingIntegration: testMutation.isPending ? testMutation.variables : undefined,
+		testingIntegration: testMutation.isPending ? testMutation.variables?.integration : undefined,
 	};
 };
 
